@@ -216,6 +216,31 @@ for (const entry of entries.filter((e) => e.fields?.some((field) => field.name =
   }
 }
 
+// A picture's file can carry notes nobody sees on the page: who or what made it, where and when.
+// Every picture on the site is public, so each one holds the picture and nothing else.
+const NOTE_CHUNKS = new Set(["tEXt", "zTXt", "iTXt", "eXIf", "caBX"]);
+function hiddenNotes(file) {
+  const data = fs.readFileSync(file);
+  const found = [];
+  if (data.readUInt16BE(0) === 0xffd8) {
+    for (let at = 2; at + 4 <= data.length && data[at] === 0xff && data[at + 1] !== 0xda; at += 2 + data.readUInt16BE(at + 2)) {
+      const kind = data[at + 1];
+      if (kind === 0xe1 || (kind >= 0xe3 && kind <= 0xed) || kind === 0xef || kind === 0xfe) found.push(`0x${kind.toString(16)}`);
+    }
+  } else if (data.toString("latin1", 1, 4) === "PNG") {
+    for (let at = 8; at + 8 <= data.length; at += 12 + data.readUInt32BE(at)) {
+      const kind = data.toString("latin1", at + 4, at + 8);
+      if (NOTE_CHUNKS.has(kind)) found.push(kind);
+    }
+  } else found.push("a kind of picture this check cannot read");
+  return found;
+}
+for (const name of fs.readdirSync(SITE, { recursive: true })) {
+  if (/(^|[\\/])(node_modules|_site|\.git)([\\/]|$)/.test(name) || !/\.(jpe?g|png|webp|gif|avif)$/i.test(name)) continue;
+  const notes = hiddenNotes(path.join(SITE, name));
+  if (notes.length) fail(`${name}: the file carries hidden notes (${notes.join(", ")}); save the picture without them`);
+}
+
 if (failures.length) {
   console.error(`The edit pencil is not safe to use:\n\n- ${failures.join("\n- ")}`);
   process.exit(1);
