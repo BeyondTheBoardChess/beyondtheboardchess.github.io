@@ -4,44 +4,34 @@ month_tables: true
 ---
 # The Lichess Data
 
-Lichess publishes every game ever played. I keep a copy.  
-This page answers one question: Does my copy match what Lichess published?
+Every study on this site uses the same games. This page shows whether my copy of them matches what Lichess published.
 
-## 1. Where Do the Numbers Come From?
-
-Every study on this site is based on the same games and this page shows where they came from.
-
-[Lichess](https://lichess.org/) lets anyone download the games played on it. I downloaded those files once, kept them exactly as they came, and every number in my studies comes from them. I check my copy against what Lichess published, month by month.
-
-## 2. Did My Copy Match?
+## 1. Did My Copy Match?
 
 {verdict}**Everything matched.** Not one game came back different.{/verdict}
 
-*{coverage}I have all {months} months of games through {through}. That is {games} games.{/coverage}*
+{coverage}I have all {months} months of games through {through}. That is {games} games.{/coverage}
 
-## 3. How Did I Load This Data?
+## 2. How Did I Get the Games?
 
-1. I tried a few months first. I picked the oldest month Lichess has, a month from the middle and the newest months, because each era stores its games a little differently. I made sure they all came out right before loading anything else.
-2. I downloaded every month, oldest first, one file at a time over a single connection so I wasn't putting extra load on Lichess.
-3. I kept every file exactly as it came and wrote down its fingerprint the moment it landed.
-4. I turned every game into one row in a table. Everything Lichess records about a game is in that row and nothing gets thrown out on the way in. I filter by speed or rating when I ask a question.
-5. A few times a check caught my program reading something wrong, like the opening moves. Each time, I fixed the program and reloaded every month from scratch.
-6. Then I checked my copy against what Lichess published. That's the rest of this page.
+1. [Lichess](https://lichess.org/) lets anyone download its rated games, in one file per month.
+2. I downloaded every month and kept the files exactly as they came.
+3. I put every game into one table without leaving any out.
+4. A few times, a check caught my program reading something wrong. I fixed it and loaded every month again.
 
-## 4. What Did I Check?
+## 3. What Did I Check?
 
-Three counts have to agree for each month. Lichess's published number, the games inside the file I downloaded, and the games I have saved. {counts}They agree on every month below.{/counts}
+1. For each month, I compared Lichess's published count with the games in the file and the games I saved. {counts}They agree on every month.{/counts}
+2. I compared every file's fingerprint with the one Lichess publishes for it. All {months} match.
+3. {sampling}I picked {sample} games at random from each of the {larger} larger months and compared them letter by letter with Lichess's original. I checked every game in the {smaller} smaller months. That comes to {verified} games.{/sampling}
 
-Then the games themselves. {sampling}The {larger} larger months have {sample} games checked at random, letter by letter against Lichess's original. The {smaller} smaller ones are checked whole, every game in them. That comes to {verified} games of {games} that were completely verified.{/sampling}
+## 4. What Doesn't This Page Cover?
 
-## 5. What Doesn't This Page Cover?
+- It doesn't check the numbers in each study. Those get checked separately, and each study's Method page says how.
+- It only covers rated games of standard chess. Casual games and variants aren't included.
 
-It doesn't say a number in any given study is correct, **that gets checked per study** against the games that study used. This page only covers whether my copy of the games is undamaged.
+## 5. How Can You Check It Yourself?
 
-What I have is the **rated standard games** Lichess publishes, not every game played.
-
-## 6. How Can You Check My Copy Yourself?
-
-The files are public, one per month, at the [Lichess Database](https://database.lichess.org/standard/), and the counts are Lichess's own, at the [Lichess Database Counts](https://database.lichess.org/standard/counts.txt).
-
-Every file has a **fingerprint**, a code that comes out completely different if one character of the file changes. Download a month and compare it to the last column of the table below. Click a fingerprint to see the whole code and copy it.
+1. Download any month from the [Lichess Database](https://database.lichess.org/standard/). Lichess also publishes [how many games are in each one](https://database.lichess.org/standard/counts.txt).
+2. Work out the file's SHA-256 fingerprint. It's a code that comes out completely different if even one character of the file changes.
+3. Compare it with the last column of the table below, or with [the list Lichess publishes](https://database.lichess.org/standard/sha256sums.txt). Click a fingerprint to see the whole code and copy it.
