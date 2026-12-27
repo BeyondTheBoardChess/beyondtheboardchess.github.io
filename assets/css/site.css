@@ -135,24 +135,6 @@ body {
   .rd-chart-rail a:has(.rd-chart-rail-icon) { display: flex; align-items: center; gap: 8px; }
   .rd-chart-rail-icon { flex: none; width: 16px; height: 16px; }
 }
-/* ENG-243: the charts page lists its charts behind one button under the title, at every width. The
-   button stays at the top of the window while the page scrolls, and its list opens over the page
-   with the chart being read marked. The two are as wide as the longest name, and the full width on a
-   phone. The list's own row is 0 tall, so opening it moves nothing. The page kit draws both. */
-.rd-chart-jump { position: sticky; top: 8px; z-index: 5; display: grid; grid-template-rows: auto 0; width: max-content; max-width: 100%; margin: 0 0 20px; font-family: var(--rd-font); }
-.rd-jump-button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 0 16px; border: 1px solid var(--rd-line); border-radius: 12px; background: var(--rd-surface); box-shadow: 0 8px 20px -10px var(--rd-void); color: #FFFFFF; font: 600 1rem var(--rd-font); cursor: pointer; }
-.rd-jump-button:hover { border-color: var(--rd-ink-muted); }
-.rd-jump-button svg { flex: none; width: 20px; height: 20px; color: var(--rd-ink-muted); }
-.rd-jump-button .rd-jump-arrow { margin-left: auto; transition: transform .2s ease; }
-.rd-jump-open .rd-jump-arrow { transform: rotate(180deg); }
-.rd-jump-list { align-self: start; visibility: hidden; max-height: min(70vh, 620px); margin-top: 6px; overflow-y: auto; padding: 8px; border: 1px solid var(--rd-line); border-radius: 14px; background: var(--rd-surface); box-shadow: 0 24px 60px -10px var(--rd-void); }
-.rd-jump-open .rd-jump-list { visibility: visible; }
-.rd-chart-jump a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px; border-radius: 4px 8px 8px 4px; color: #DCE3F2; font-weight: 600; font-size: 1rem; line-height: 1.35; text-decoration: none; }
-.rd-chart-jump a:hover { color: #FFFFFF; background: rgba(27, 39, 68, .55); text-decoration: none; }
-.rd-chart-jump a.rd-here { color: #FFFFFF; background: #1B2744; box-shadow: inset 3px 0 0 #FF3DA6; }
-.rd-chart-jump a:focus-visible, .rd-jump-button:focus-visible { outline: 2px solid #FF3DA6; outline-offset: -2px; }
-.rd-jump-icon { flex: none; width: 18px; height: 18px; }
-@media (max-width: 700px) { .rd-chart-jump { width: 100%; } }
 .rd-main { min-width: 0; }
 .markdown-body .rd-main h1, .markdown-body .rd-main h2 { scroll-margin-top: 24px; }
 /* Words only a screen reader hears. */

@@ -100,7 +100,7 @@
         </nav>
       </div>
       <div class="rd-layout">
-        <main class="rd-main{% if page.tab %} rd-tab-{{ page.tab }}{% endif %}{% if data_page.url == page.url %} rd-data-page{% endif %}"{% if page.tab == "findings" %} data-jump="{{ site.data.words.jump_to_chart | escape }}"{% endif %}>
+        <main class="rd-main{% if page.tab %} rd-tab-{{ page.tab }}{% endif %}{% if data_page.url == page.url %} rd-data-page{% endif %}">
 {%- if study %}
           <div class="rd-study-top">
 {%- if page.tab == "findings" %}
