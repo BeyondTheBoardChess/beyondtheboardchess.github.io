@@ -1,11 +1,15 @@
 # The front page's links (each shown as its platform's logo), every study newest first, and The Lichess Data.
 #
 # A study is named for the question it answers. Its Findings page and Method page each carry
-# `study: <key>` and `tab: findings` or `tab: method` in their front matter. The sidebar lists
-# every study here by its full question on one line under Studies (DA-472).
+# `study: <key>` and `tab: findings` or `tab: method` in their front matter. The Studies page
+# shows each as a card, in the order they sit here.
 #
 # A study can name a `picture` that asks its question without a number (DA-469); it shows across
-# the top of the study's box on the Studies page, and `picture_alt` says what it shows in words.
+# the top of the study's card on the Studies page, and `picture_alt` says what it shows in words.
+#
+# `video` is the full address of the study's video on YouTube, such as
+# https://www.youtube.com/watch?v=..., added once the video is public. It puts a Watch on YouTube
+# button on the study's card, which opens in a new tab. A study without it has no such button.
 links:
   - title: YouTube
     icon: youtube

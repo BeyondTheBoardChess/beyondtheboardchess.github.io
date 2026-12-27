@@ -106,37 +106,62 @@ body {
    here), one step further in than the studies so it reads as the open study's list. */
 .rd-chart-menu { margin-left: 28px; }
 .markdown-body .rd-chart-menu a { line-height: 1.35; }
-/* Rainy, the same night: "maybe in the dead space on the left or the right, where it could be easily
-   viewed". On a window wide enough to have empty space right of the page, the chart titles sit
-   there instead and stay in view while the page scrolls; the side menu's copy steps aside. The
-   Method page draws the same two lists from its part headings. */
-.rd-chart-rail { display: none; }
+/* ENG-243: a page's charts or parts are listed on the left, large and bright enough to be found, and
+   stay in view while the page scrolls; the one being read is filled, with a pink edge. The way back
+   to all studies sits above them. David, 2026-12-26, to the picture of it: "yes". It replaces the
+   small grey list right of the page. Where the window has no room beside the page, a phone's first,
+   a button under the title stays at the top of the window and opens the same list over the page.
+   DA-602: the site is drawn at four fifths on a computer screen, so the list fits from a window
+   1248px wide. The layout's script and the page kit's page.css change over at that same width. */
+.rd-chart-rail { font-family: var(--rd-font); }
+.rd-chart-rail a { color: #DCE3F2; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.rd-chart-rail a:hover { color: #FFFFFF; text-decoration: none; }
+.rd-chart-rail a:focus-visible, .rd-chart-rail button:focus-visible { outline: 2px solid #FF3DA6; outline-offset: -2px; }
+.rd-chart-rail a:has(.rd-chart-rail-icon) { display: flex; align-items: center; gap: 10px; }
+.rd-chart-rail-icon { flex: none; width: 18px; height: 18px; }
+.rd-chart-rail a.rd-here { color: #FFFFFF; background: #1B2744; box-shadow: inset 3px 0 0 #FF3DA6; }
+.rd-chart-rail a.rd-rail-back { color: var(--rd-cyan); }
+.rd-chart-rail .rd-chart-rail-heading { margin: 0; color: var(--rd-ink-muted); font-family: var(--rd-display); font-weight: 600; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
 .rd-tab-method > .rd-card, .rd-data-page > .rd-card { scroll-margin-top: 20px; }
-/* DA-602: the site is drawn at four fifths on a computer screen, so the list fits from four fifths
-   of the 1560px it needed at full size; at 1560 the list vanished on windows it used to fit. */
 @media (min-width: 1248px) {
   .rd-chart-menu { display: none; }
-  .rd-chart-rail { display: flex; flex-direction: column; position: fixed; top: 96px; left: calc(50% + 594px); width: calc(50% - 614px); max-width: 280px; max-height: calc(100vh - 140px); overflow-y: auto; padding-left: 14px; border-left: 1px solid var(--rd-line); font-family: var(--rd-font); }
-  .rd-chart-rail .rd-chart-rail-heading { margin: 14px 0 8px; padding: 0 10px; color: var(--rd-ink-muted); font-family: var(--rd-display); font-weight: 600; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; }
-  /* DA-569: the list folds away behind a button made like the side menu's Collapse button (same
-     box, icon and word, the icon turned to face this side); folded, only the icon is left. */
-  .rd-chart-rail-toggle { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-left: 10px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--rd-line); background: transparent; color: var(--rd-ink-muted); font: 600 .9rem var(--rd-display); cursor: pointer; }
-  .rd-chart-rail-toggle:hover { color: #FFFFFF; border-color: var(--rd-ink-muted); }
-  .rd-chart-rail-toggle:focus-visible { outline: 2px solid #FF3DA6; outline-offset: 2px; }
-  .rd-chart-rail-toggle svg { width: 18px; height: 18px; transform: scaleX(-1); }
-  body.rd-rail-hidden .rd-chart-rail { border-left-color: transparent; }
-  body.rd-rail-hidden .rd-chart-rail-toggle { padding: 8px; }
-  body.rd-rail-hidden .rd-chart-rail-toggle span,
-  body.rd-rail-hidden .rd-chart-rail-heading,
-  body.rd-rail-hidden .rd-chart-rail a { display: none; }
-  .rd-chart-rail a { padding: 6px 10px; border-radius: 8px; color: #8A94AC; font-size: .84rem; line-height: 1.35; text-decoration: none; }
-  .rd-chart-rail a:hover, .rd-chart-rail a.rd-here { color: var(--rd-cyan); }
-  /* DA-567: on the Findings tab each entry is the chart's own icon and a short name. */
-  .rd-chart-rail a:has(.rd-chart-rail-icon) { display: flex; align-items: center; gap: 8px; }
-  .rd-chart-rail-icon { flex: none; width: 16px; height: 16px; }
+  .rd-chart-rail { position: fixed; top: 96px; left: max(24px, calc(50% - 866px)); width: min(260px, calc(50% - 606px)); max-height: calc(100vh - 140px); overflow-y: auto; }
+  .rd-rail-jump { display: none; }
+  .rd-rail-list { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; row-gap: 2px; }
+  .rd-chart-rail a { grid-column: 1 / -1; padding: 10px 14px; border-radius: 4px 8px 8px 4px; font-size: .95rem; }
+  .rd-chart-rail a:not(.rd-here, .rd-rail-back):hover { background: rgba(27, 39, 68, .55); }
+  .rd-chart-rail a.rd-rail-back { justify-self: start; margin-bottom: 14px; padding: 4px 6px 4px 0; }
+  .rd-chart-rail a.rd-rail-back:hover { text-decoration: underline; }
+  .rd-chart-rail .rd-chart-rail-heading { grid-area: 1 / 1; padding: 0 14px; }
+  /* DA-569: the list folds away behind a small button at the end of its heading's line. */
+  .rd-chart-rail-toggle { grid-area: 1 / 2; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--rd-ink-muted); cursor: pointer; }
+  .rd-rail-back ~ .rd-chart-rail-heading, .rd-rail-back ~ .rd-chart-rail-toggle { grid-row: 2; }
+  .rd-chart-rail-toggle:hover { color: #FFFFFF; background: var(--rd-surface); }
+  .rd-chart-rail-toggle svg { width: 18px; height: 18px; }
+  body.rd-rail-hidden .rd-chart-rail a:not(.rd-rail-back) { display: none; }
+}
+@media (max-width: 1247.98px) {
+  .rd-chart-rail { position: sticky; top: 8px; z-index: 5; margin: 0 0 20px; }
+  .rd-chart-rail + .rd-subtext { margin-top: 0; }
+  .rd-rail-jump { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 0 16px; border: 1px solid var(--rd-line); border-radius: 12px; background: var(--rd-surface); box-shadow: 0 8px 20px -10px var(--rd-void); color: #FFFFFF; font: 600 1rem var(--rd-font); cursor: pointer; }
+  .rd-rail-jump svg { flex: none; width: 20px; height: 20px; color: var(--rd-ink-muted); }
+  .rd-rail-jump .rd-rail-jump-arrow { margin-left: auto; transition: transform .2s ease; }
+  .rd-list-open .rd-rail-jump-arrow { transform: rotate(180deg); }
+  .rd-rail-list { display: none; position: absolute; inset: calc(100% + 6px) 0 auto; max-height: min(70vh, 620px); overflow-y: auto; padding: 8px; border: 1px solid var(--rd-line); border-radius: 14px; background: var(--rd-surface); box-shadow: 0 24px 60px -10px var(--rd-void); }
+  .rd-list-open .rd-rail-list { display: block; }
+  .rd-chart-rail a { display: flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 4px 8px 8px 4px; font-size: 1rem; }
+  .rd-chart-rail .rd-chart-rail-heading { padding: 10px 14px 6px; border-top: 1px solid var(--rd-line); }
+  .rd-chart-rail .rd-chart-rail-heading:first-of-type:not(.rd-rail-back ~ *) { border-top: 0; }
+  .rd-chart-rail-toggle { display: none; }
+  .rd-tab-method > .rd-card, .rd-data-page > .rd-card { scroll-margin-top: 72px; }
 }
 .rd-main { min-width: 0; }
 .markdown-body .rd-main h1, .markdown-body .rd-main h2 { scroll-margin-top: 24px; }
+@media (max-width: 1247.98px) {
+  .markdown-body .rd-main h2, .markdown-body .rd-main .rd-item, .markdown-body .rd-main .rd-item h3 { scroll-margin-top: 76px; }
+}
+/* Words only a screen reader hears. */
+.rd-unseen, .rd-chart-rail-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 
 
@@ -173,29 +198,46 @@ body {
 .markdown-body .rd-welcome h1 { margin-bottom: 10px; }
 .markdown-body .rd-welcome p { margin-bottom: 10px; color: var(--rd-ink-muted); font-size: 1rem; line-height: 1.6; }
 .markdown-body .rd-welcome p:last-child { margin-bottom: 0; }
-.markdown-body .rd-welcome + a.rd-study { margin-top: 32px; }
+.markdown-body .rd-welcome + .rd-studies { margin-top: 24px; }
 
-/* A study on the Studies page is one tile that links through (DA-492): its picture of the
-   question (DA-469) sits on the right in a dark well, and the question reads first on the
-   left (DA-493); the whole tile is the link, so it carries no arrow (DA-499). A thin brand gradient runs down the tile's edge so it stands apart from the
-   plain panels, and pointing at it lifts it and lights the edge a soft pink (kept by Rainy, DA-495). On a phone the question
-   sits above the picture. */
-.markdown-body a.rd-study { position: relative; display: grid; grid-template-columns: 1fr; margin: 0 0 18px; overflow: hidden; border: 1px solid var(--rd-line); border-radius: 16px; background: linear-gradient(135deg, #16223A 0%, var(--rd-surface) 60%); color: var(--rd-ink); text-decoration: none; transition: transform .18s, border-color .18s, box-shadow .18s; }
-.markdown-body a.rd-study::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(180deg, #FF3DA6, #B98CF5 52%, #4FD6EE); }
-.markdown-body a.rd-study.rd-study-has-picture { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-.markdown-body a.rd-study:hover, .markdown-body a.rd-study:focus-visible { transform: translateY(-3px); border-color: rgba(255, 61, 166, .55); box-shadow: 0 14px 40px -18px rgba(255, 61, 166, .55); }
-.rd-study-art { display: flex; align-items: center; justify-content: center; padding: 22px 26px; background: var(--rd-void) radial-gradient(420px 200px at 50% 50%, rgba(255, 61, 166, .10), transparent 70%); border-left: 1px solid var(--rd-line); }
-.markdown-body a.rd-study img.rd-study-picture { display: block; width: 100%; max-width: 440px; height: auto; background: transparent; }
-.rd-study-body { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; padding: 26px 30px; }
-.markdown-body a.rd-study h2 { margin: 0; padding: 0; border: 0; color: #FFFFFF; font-size: 1.5rem; line-height: 1.25; }
+/* The studies are cards in a grid, three to a row on a computer and one on a phone, so a study is
+   found by its picture and its question at a glance (ENG-243). David, 2026-12-26, to the picture of
+   it: "yes". It replaces the one wide tile a study had (DA-492). A card is the picture of its question
+   (DA-469) in a dark well, the question, then its buttons along the bottom, level across a row. The
+   question's link covers the card, so a click anywhere but on the video's button opens the study.
+   Pointing at a card lifts it and lights its edge a soft pink (kept by Rainy, DA-495). */
+.rd-studies { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.rd-studies > .rd-card { grid-column: 1 / -1; }
+.rd-study { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--rd-line); border-radius: 14px; background: var(--rd-surface); transition: transform .18s, border-color .18s, box-shadow .18s; }
+.rd-study:hover, .rd-study:focus-within { transform: translateY(-3px); border-color: rgba(255, 61, 166, .55); box-shadow: 0 14px 40px -18px rgba(255, 61, 166, .55); }
+@media (prefers-reduced-motion: reduce) { .rd-study:hover, .rd-study:focus-within { transform: none; } }
+.rd-study-art { aspect-ratio: 14 / 5; padding: 10px 22px; background: var(--rd-void); border-bottom: 1px solid var(--rd-line); }
+.markdown-body img.rd-study-picture { display: block; box-sizing: border-box; width: 100%; height: 100%; object-fit: contain; background: transparent; }
+.rd-study-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 16px 16px; }
+.markdown-body .rd-study h2 { margin: 0; padding: 0; border: 0; font-size: 1.12rem; line-height: 1.3; text-wrap: pretty; }
+.markdown-body a.rd-study-link { color: #FFFFFF; text-decoration: none; }
+.markdown-body a.rd-study-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.markdown-body a.rd-study-link:focus-visible { outline: none; }
+.markdown-body a.rd-study-link:focus-visible::after { outline: 2px solid #FF3DA6; outline-offset: -3px; border-radius: 14px; }
+/* The two buttons are the same size, side by side, and one above the other where a label would not
+   fit on its line. A study with no video has the one button, the full width. David asked for
+   that on 2026-12-26: the YouTube button is never the bigger one. */
+.rd-study-buttons { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 154px), 1fr)); grid-auto-rows: 1fr; gap: 8px; width: 100%; margin-top: auto; padding-top: 4px; }
+.markdown-body a.rd-study-button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 6px; border: 1px solid transparent; border-radius: 8px; background: #1E2A47; color: #FFFFFF; font-family: var(--rd-font); font-weight: 600; font-size: .8rem; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background .15s, border-color .15s; }
+.markdown-body a.rd-study-button:hover { background: #2A395E; }
+.markdown-body a.rd-study-button:focus-visible { outline: 2px solid #FF3DA6; outline-offset: 2px; }
+/* YouTube's logo and name are on the button, so nobody is surprised to leave the site. David,
+   2026-12-26: "the video should be clear it's youtube". */
+.markdown-body a.rd-study-video { border-color: #4A5672; background: var(--rd-void); }
+.markdown-body a.rd-study-video:hover { border-color: var(--rd-ink-muted); background: var(--rd-void); }
+.rd-study-video svg { flex: none; width: 19px; height: 19px; fill: #FF0000; }
 /* A study that isn't finished says so above its question (DA-454), in the gold its own page's
    notice wears (DA-453). */
-.markdown-body a.rd-study .rd-building { display: inline-block; padding: 3px 10px; border: 1px solid #FFC24B; border-radius: 999px; background: rgba(255, 194, 75, .10); color: #FFC24B; font-family: var(--rd-display); font-weight: 600; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+.rd-building { display: inline-block; padding: 3px 10px; border: 1px solid #FFC24B; border-radius: 999px; background: rgba(255, 194, 75, .10); color: #FFC24B; font-family: var(--rd-display); font-weight: 600; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 1000px) { .rd-studies { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
-  .markdown-body a.rd-study.rd-study-has-picture { grid-template-columns: 1fr; }
-  .rd-study-art { border-left: 0; border-top: 1px solid var(--rd-line); padding: 18px; }
-  .rd-study-body { padding: 20px 20px 22px 24px; }
-  .markdown-body a.rd-study h2 { font-size: 1.25rem; }
+  .rd-studies { grid-template-columns: minmax(0, 1fr); }
+  .markdown-body a.rd-study-button { min-height: 44px; }
 }
 
 /* A site named in the prose carries its own logo in front of the link, at the height of the text. */

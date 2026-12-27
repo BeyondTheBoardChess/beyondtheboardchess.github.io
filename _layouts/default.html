@@ -22,27 +22,22 @@
   Every page opens on the logo, the site's name and, under the name, the channel's links.
 
   The front page is Studies: its title and welcome, every paragraph of the welcome under the
-  title with space between them (DA-474), then one panel per study from
-  _data/nav.yml, newest first. Each panel reads: the Under Construction note if
-  the study isn't finished, its question, then the picture of its question if it names one
-  (DA-469), all inside the link, so clicking the picture opens the study. Since DA-492 each
-  study is a tile: the question on the left, its picture on the right (DA-493),
-  the question above the picture on a phone.
+  title with space between them (DA-474), then one card per study from
+  _data/nav.yml, newest first, three to a row on a computer and one on a phone (ENG-243). Each
+  card reads: the picture of its question if it names one (DA-469), the Under Construction note if
+  the study isn't finished, its question, then its buttons: See the charts, and Watch on YouTube
+  once its entry names its video. A click anywhere else on the card opens the study.
 
   A study page carries `study:` (its key in _data/nav.yml) and `tab:` (findings or method) in
-  its front matter. It opens on a row holding the link back to all studies and, across from it,
-  a small Findings / Method switch (DA-465); then the study's question as its title, so a long
-  question never has to fit in the sidebar and nothing sits between the title and the page.
+  its front matter. It opens on a small Findings / Method switch (DA-465), then the study's
+  question as its title.
 
   Any other page (The Lichess Data) is its title and first line, then one panel per heading.
 
-  The sidebar lists Studies, every study's full question under it on one line, then The Lichess Data
-  (DA-472). A question too long for the sidebar ends in "..."; the arrow at the end of the
-  Studies row widens the sidebar until every question fits, and the page narrows beside it
-  (DA-473). Past about ten studies the list scrolls inside itself, so The Lichess Data never moves
-  down. Above them sits
-  the Pages button that hides the menu, and the two stay on screen together while the page
-  scrolls, so the menu can be closed or brought back from anywhere (DA-457). Panels are cut
+  A page with charts or parts lists them on the left, where they stay in view while the page
+  scrolls, with the way back to all studies above them on a study's page (ENG-243). A window with
+  no room for the list, a phone's first, gets a button under the title that opens it. The Findings
+  page draws its own list, and the script below draws the others. Panels are cut
   from each page's own headings, so a page written in plain markdown gets them for free.
 
   Every fixed word here comes from _data/words.yml, and a page with `month_tables: true` gets
@@ -106,7 +101,7 @@
         </nav>
       </div>
       <div class="rd-layout">
-        <main class="rd-main{% if page.tab %} rd-tab-{{ page.tab }}{% endif %}{% if data_page.url == page.url %} rd-data-page{% endif %}">
+        <main class="rd-main{% if page.tab %} rd-tab-{{ page.tab }}{% endif %}{% if data_page.url == page.url %} rd-data-page{% endif %}"{% if study %} data-back="{{ site.data.words.all_studies | escape }}" data-back-url="{{ "/" | relative_url }}"{% endif %}{% if page.tab == "findings" %} data-jump="{{ site.data.words.jump_to_chart | escape }}"{% elsif study or data_page.url == page.url %} data-jump="{{ site.data.words.jump_to_section | escape }}"{% endif %}>
 {%- if study %}
           <div class="rd-study-top">
           <div class="rd-tabs">
@@ -178,12 +173,18 @@
           <section class="rd-card"><h2 {{ plain_section }}</section>
 {%- endif -%}
 {%- endfor %}
-{%- if on_front -%}
+{%- if on_front %}
+          <div class="rd-studies">
+{%- comment -%}
+  A card is one line of the page, so a check that finds a study by its id sees its Under
+  Construction note and its video too.
+{%- endcomment -%}
 {%- for s in site.data.nav.studies %}
-          <a class="rd-study{% if s.picture %} rd-study-has-picture{% endif %}" id="{{ s.key }}" href="{{ s.url | relative_url }}"><span class="rd-study-body">{% if s.under_construction %}<span class="rd-building">{{ site.data.words.under_construction | escape }}</span>{% endif %}<h2>{{ s.title | escape }}</h2></span>{% if s.picture %}<span class="rd-study-art"><img class="rd-study-picture" src="{{ s.picture | relative_url }}" alt="{{ s.picture_alt | escape }}"></span>{% endif %}</a>
+            <article class="rd-study" id="{{ s.key }}">{% if s.picture %}<div class="rd-study-art"><img class="rd-study-picture" src="{{ s.picture | relative_url }}" alt="{{ s.picture_alt | escape }}"></div>{% endif %}<div class="rd-study-body">{% if s.under_construction %}<span class="rd-building">{{ site.data.words.under_construction | escape }}</span>{% endif %}<h2><a class="rd-study-link" href="{{ s.url | relative_url }}">{{ s.title | escape }}</a></h2><div class="rd-study-buttons"><a class="rd-study-button" href="{{ s.url | relative_url }}">{{ site.data.words.see_the_charts | escape }}<span class="rd-unseen">: {{ s.title | escape }}</span></a>{% if s.video %}<a class="rd-study-button rd-study-video" href="{{ s.video | escape }}" target="_blank" rel="noopener">{% include icons/youtube.svg %}{{ site.data.words.watch_on_youtube | escape }}<span class="rd-unseen">: {{ s.title | escape }} ({{ site.data.words.opens_in_a_new_tab | escape }})</span></a>{% endif %}</div></div></article>
 {%- else %}
-          <section class="rd-card"><h2>{{ site.data.words.no_studies_title | escape }}</h2><p>{{ site.data.words.no_studies_text | escape }}</p></section>
-{%- endfor -%}
+            <section class="rd-card"><h2>{{ site.data.words.no_studies_title | escape }}</h2><p>{{ site.data.words.no_studies_text | escape }}</p></section>
+{%- endfor %}
+          </div>
 {%- endif %}
         </main>
       </div>
@@ -319,67 +320,119 @@
         parts.forEach(function (p) { p.addEventListener("toggle", show); });
         show();
       })();
-      // The Method page's part titles, to jump to (DA-563), drawn like the Findings tab's chart
-      // titles right of the page. Rainy, 2026-10-05, approving the Findings tab's list: "yes".
-      // DA-586: The Lichess Data page lists its parts the same way, and each entry carries its
-      // part's icon in the icon's own colour, as the Findings tab's do. Rainy, 2026-10-08: "I feel
-      // like that should be the typical standard." The side menu never repeats them, at any width:
-      // "The Studies one should only be the pages" (DA-587).
+      // The Method page's part titles, to jump to (DA-563), drawn like the Findings tab's list of
+      // charts: left of the page, the part being read lit, and behind a button where the window has
+      // no room for them (ENG-243). DA-586: The Lichess Data page lists its parts the same way, and
+      // each entry carries its part's icon in the icon's own colour, as the Findings tab's do.
+      // Rainy, 2026-10-08: "I feel like that should be the typical standard."
       (function () {
-        if (!document.querySelector(".rd-tab-method, .rd-data-page")) return;
+        var main = document.querySelector(".rd-tab-method, .rd-data-page");
+        if (!main) return;
         var parts = Array.prototype.filter.call(
           document.querySelectorAll(".rd-main > .rd-card"), function (p) { return p.querySelector("h2[id]"); });
         if (!parts.length) return;
+        function add(parent, tag, name, text) {
+          var el = document.createElement(tag);
+          if (name) el.className = name;
+          if (text) el.textContent = text;
+          parent.appendChild(el);
+          return el;
+        }
+        function icon(paths, name, stroke) {
+          return '<svg class="' + name + '" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + stroke + '" stroke-linecap="round" stroke-linejoin="round">' + paths + '</svg>';
+        }
         var rail = document.createElement("nav");
         rail.className = "rd-chart-rail";
         rail.setAttribute("aria-label", {{ site.data.words.sections_heading | jsonify }});
-        var toggle = document.createElement("button");
+        var jump = add(rail, "button", "rd-rail-jump");
+        jump.type = "button";
+        jump.setAttribute("aria-controls", "rd-rail-list");
+        jump.innerHTML = icon('<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>', "", 2) + "<span></span>" + icon('<path d="m6 9 6 6 6-6"/>', "rd-rail-jump-arrow", 2.4);
+        jump.querySelector("span").textContent = main.dataset.jump;
+        var list = add(rail, "div", "rd-rail-list");
+        list.id = "rd-rail-list";
+        function isOpen() { return rail.classList.contains("rd-list-open"); }
+        function setOpen(open) {
+          rail.classList.toggle("rd-list-open", open);
+          jump.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        setOpen(false);
+        jump.addEventListener("click", function () { setOpen(!isOpen()); });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && isOpen()) { setOpen(false); jump.focus(); }
+        });
+        document.addEventListener("click", function (event) {
+          if (isOpen() && !rail.contains(event.target)) setOpen(false);
+        });
+        if (main.dataset.back) add(list, "a", "rd-rail-back", "\u2190 " + main.dataset.back).href = main.dataset.backUrl;
+        var toggle = add(list, "button", "rd-chart-rail-toggle");
         toggle.type = "button";
-        toggle.className = "rd-chart-rail-toggle";
         toggle.setAttribute("aria-expanded", "true");
         // DA-591: the panel icon is drawn here, since the left menu it was copied from is gone.
-        toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>';
-        var word = document.createElement("span");
-        word.textContent = {{ site.data.words.menu | jsonify }};
-        toggle.appendChild(word);
-        rail.appendChild(toggle);
-        var heading = document.createElement("p");
-        heading.className = "rd-chart-rail-heading";
-        heading.textContent = {{ site.data.words.sections_heading | jsonify }};
-        rail.appendChild(heading);
-        var links = parts.map(function (part) {
-          var link = document.createElement("a");
+        toggle.innerHTML = icon('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>', "", 2);
+        add(toggle, "span", "", {{ site.data.words.menu | jsonify }});
+        add(list, "p", "rd-chart-rail-heading", {{ site.data.words.sections_heading | jsonify }});
+        // The part a reader picked stays lit until they scroll on, even where the page is too short
+        // to bring it to the top.
+        var picked = -1;
+        var links = parts.map(function (part, at) {
+          var link = add(list, "a", "", part.querySelector("h2").textContent.trim());
           link.href = "#" + part.querySelector("h2[id]").id;
-          link.textContent = part.querySelector("h2").textContent.trim();
           link.addEventListener("click", function (event) {
             event.preventDefault();
             if (part.tagName === "DETAILS") part.open = true;
+            if (isOpen()) {
+              setOpen(false);
+              // The name the reader pressed is put away with the list, so the keyboard goes to its part.
+              var target = part.querySelector("summary");
+              if (!target) { target = part.querySelector("h2"); target.tabIndex = -1; }
+              target.focus({ preventScroll: true });
+            }
+            picked = at;
+            update();
             part.scrollIntoView({ behavior: "smooth", block: "start" });
           });
-          var icon = part.querySelector("h2 svg");
-          if (icon) {
-            var copy = icon.cloneNode(true);
+          var mark = part.querySelector("h2 svg");
+          if (mark) {
+            var copy = mark.cloneNode(true);
             copy.setAttribute("class", "rd-chart-rail-icon");
-            copy.style.color = getComputedStyle(icon).color;
+            copy.style.color = getComputedStyle(mark).color;
             link.insertBefore(copy, link.firstChild);
           }
-          rail.appendChild(link);
           return link;
         });
-        document.body.appendChild(rail);
-        function update() {
-          var line = Math.min(100, window.innerHeight * 0.3), current = -1;
-          parts.forEach(function (part, at) { if (part.getBoundingClientRect().top <= line) current = at; });
-          links.forEach(function (link, at) { link.classList.toggle("rd-here", at === current); });
+        // How far down the window a heading counts as being read: near the top, moving down to the
+        // bottom over the page's last windowful, since the last headings can never reach the top.
+        function readingLine() {
+          var page = document.documentElement.getBoundingClientRect(), tall = window.innerHeight;
+          var start = Math.min(100, tall * 0.3), canScroll = Math.max(0, page.height - tall);
+          var last = Math.min(tall - start, canScroll);
+          var along = last === 0 ? 0 : Math.max(0, 1 - Math.max(0, canScroll + page.top) / last);
+          return start + (tall - start) * along;
         }
+        function update() {
+          var line = readingLine(), current = 0;
+          parts.forEach(function (part, at) { if (part.getBoundingClientRect().top <= line) current = at; });
+          if (picked !== -1) current = picked;
+          links.forEach(function (link, at) {
+            link.classList.toggle("rd-here", at === current);
+            if (at === current) link.setAttribute("aria-current", "true");
+            else link.removeAttribute("aria-current");
+          });
+        }
+        main.querySelector(".rd-hero").after(rail);
+        ["wheel", "touchmove", "pointerdown", "keydown"].forEach(function (byHand) {
+          window.addEventListener(byHand, function () { picked = -1; }, { passive: true });
+        });
         window.addEventListener("scroll", update, { passive: true });
         window.addEventListener("resize", update);
+        // A part opened or closed moves the ones under it with no scroll. The event does not bubble.
+        main.addEventListener("toggle", update, true);
         update();
       })();
-      // The list on the right folds away behind a button made like the side menu's Collapse
-      // button, on the Findings tab and a Method page alike, and the page remembers (DA-569).
-      // Rainy, 2026-10-05: "it should be exactly like the one on the left, the expand/collapse
-      // over there." Folded, only the button's icon is left, as on the left.
+      // The list beside the page folds away behind its Collapse button, on the Findings tab and a
+      // Method page alike, and the page remembers (DA-569). Folded, its heading and the button are
+      // left. On a phone the button under the title opens and closes it instead (ENG-243).
       (function () {
         var saved = null;
         try { saved = localStorage.getItem("rd-rail-hidden"); } catch (e) {}
@@ -396,8 +449,10 @@
           var button = event.target.closest && event.target.closest(".rd-chart-rail-toggle");
           if (button) set(!document.body.classList.contains("rd-rail-hidden"));
         });
-        // The list's Collapse button sits level with the page's first row, and the list sticks near
-        // the top of the window once that row scrolls away (DA-569, DA-590).
+        // The list starts level with the page's first row, and sticks near the top of the window
+        // once that row scrolls away (DA-569, DA-590). The width is site.css's: under it the list
+        // sits behind its button and takes no place from here.
+        var beside = window.matchMedia("(min-width: 1248px)");
         var left = document.querySelector(".rd-main");
         function level() {
           if (!left) return;
@@ -406,15 +461,15 @@
           // screen is set back on the page in the page's own, smaller, pixels.
           var zoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
           document.querySelectorAll(".rd-chart-rail").forEach(function (rail) {
-            rail.style.top = top / zoom + "px";
-            rail.style.maxHeight = (window.innerHeight - top - 24) / zoom + "px";
+            rail.style.top = beside.matches ? top / zoom + "px" : "";
+            rail.style.maxHeight = beside.matches ? (window.innerHeight - top - 24) / zoom + "px" : "";
           });
         }
         window.addEventListener("scroll", level, { passive: true });
         window.addEventListener("resize", level);
         window.addEventListener("load", level);
         // The Findings tab draws its list a moment after the page loads.
-        new MutationObserver(level).observe(document.body, { childList: true });
+        if (left) new MutationObserver(level).observe(left, { childList: true });
         level();
       })();
       // Room below The Lichess Data page's last part, so that clicking any entry in its list, the
