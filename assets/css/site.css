@@ -63,6 +63,7 @@ body {
 
 .rd-hero { margin-bottom: 22px; }
 .markdown-body .rd-hero h1 { border: 0; margin: 0 0 10px; font-size: 2.2rem; }
+.rd-tab-findings .rd-hero h1 { text-align: center; }
 .markdown-body .rd-hero p { color: var(--rd-ink-muted); font-size: 1.06rem; }
 
 .rd-card { background: var(--rd-surface); border: 1px solid var(--rd-line); border-radius: 14px; padding: 22px 24px; margin: 0 0 18px; }

@@ -24,7 +24,7 @@ The very next game the player played.
 
 ### Win rate
 
-Wins out of games played, with a draw counting as 1/2 a win. The chart about waiting between games leaves draws out.
+Wins out of games played, with a draw counting as 1/2 a win. The charts about waiting between games and whether a streak continues leave draws out.
 
 ### Move accuracy
 
@@ -83,6 +83,18 @@ Tilt and Hot Streak are names for a change in the numbers. They don't prove anyo
 ### Part of a lower win rate is the opponent
 
 After a losing streak, the next opponent tends to be stronger compared with the player. That makes the next game harder to win.
+
+### Losses are less accurate than wins from the start
+
+The **How accurate is a player during a streak?** chart compares wins with losses. Players' moves were 78.1% accurate in the 1st game of a winning streak and 69.2% accurate in the 1st game of a losing streak. The gap between the lines doesn't measure what a streak does.
+
+### Some players reach long streaks more often
+
+Players who win or lose most of their games reach long streaks more often, so the win rate after a long streak doesn't show what the streak did.
+
+### Players choose how long to wait
+
+Players chose their own wait, so each group can be made up of different players. The chart about waiting between games doesn't show that a longer break makes a player win more.
 
 ### It's only Lichess
 
