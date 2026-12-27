@@ -105,9 +105,8 @@ content:
       - { name: months_summary_rest, label: "The Lichess Data page: month table, words after the bold", type: string }
       - { name: months_download, label: "The Lichess Data page: button that downloads the month table", type: string }
       - { name: months_no_fingerprint, label: "The Lichess Data page: month table, in place of a fingerprint nobody recorded", type: string }
-      - { name: all_studies, label: "Study page: link back to the Studies page, above the list of charts", type: string }
-      - { name: jump_to_chart, label: "Findings tab on a phone: button that opens the list of charts", type: string }
-      - { name: jump_to_section, label: "Method and Lichess Data pages on a phone: button that opens the list of parts", type: string }
+      - { name: all_studies, label: "Findings tab: link back to the Studies page, across from the Findings and Method buttons", type: string }
+      - { name: jump_to_chart, label: "Findings tab: button under the title that opens the list of charts", type: string }
       - { name: see_the_charts, label: "Studies page: a study's button to its charts", type: string }
       - { name: watch_on_youtube, label: "Studies page: a study's button to its video", type: string }
       - { name: opens_in_a_new_tab, label: "Studies page: what a screen reader adds to the video's button", type: string }

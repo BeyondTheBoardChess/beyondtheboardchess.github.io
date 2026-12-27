@@ -4,8 +4,9 @@
 # `study: <key>` and `tab: findings` or `tab: method` in their front matter. The Studies page
 # shows each as a card, in the order they sit here.
 #
-# A study can name a `picture` that asks its question without a number (DA-469); it shows across
-# the top of the study's card on the Studies page, and `picture_alt` says what it shows in words.
+# A study's `picture` shows across the top of its card on the Studies page, at 16:9. It is the
+# video's thumbnail, the same image file. A study with no video and no thumbnail has a drawing that
+# asks its question without a number (DA-469). `picture_alt` says in words what the picture shows.
 #
 # `video` is the full address of the study's video on YouTube, such as
 # https://www.youtube.com/watch?v=..., added once the video is public. It puts a Watch on YouTube
@@ -32,8 +33,8 @@ studies:
     title: "What Happens to a Player's Performance After Consecutive Wins or Losses?"
     url: /performance-after-wins-or-losses/
     method_url: /performance-after-wins-or-losses/method
-    picture: /images/performance-after-wins-or-losses.svg
-    picture_alt: "Five wins in a row and five losses in a row, each followed by a blank next game"
+    picture: /images/performance-after-wins-or-losses.jpg
+    picture_alt: "Three wins in a row and three losses in a row, each followed by a next game marked with a question mark"
 data:
   title: The Lichess Data
   url: /how-the-data-is-checked.html
