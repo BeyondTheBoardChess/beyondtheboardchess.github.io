@@ -30,9 +30,13 @@ Wins out of games played, with a draw counting as 1/2 a win. The chart about wai
 
 The accuracy figure Lichess shows on a game's analysis page.
 
-### Tilt and Hot Streak
+### Tilt
 
-How much a player's move accuracy changes during a losing streak or a winning streak, compared with the same player's other losses or wins at the same rating.
+How much a player's move accuracy changes during a losing streak, compared with the same player's other losses at the same rating.
+
+### Hot Streak
+
+How much a player's move accuracy changes during a winning streak, compared with the same player's other wins at the same rating.
 
 ### Rating group
 
