@@ -16,6 +16,10 @@ Games a player won in a row or lost in a row. A draw doesn't end or add to a str
 
 Wins out of games played, with a draw counting as 1/2 a win. The charts about waiting between games and whether a streak continues leave draws out.
 
+### Expected
+
+How often the same players win or lose when each day's games are put in a random order. If a streak made no difference, its line and the Expected line would be about the same.
+
 ### Move accuracy
 
 The accuracy figure Lichess shows on a game's analysis page.
