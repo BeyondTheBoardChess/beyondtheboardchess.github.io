@@ -35,8 +35,8 @@
   Any other page (Sources) is its title and first line, then one panel per heading.
 
   The Findings page lists its charts behind one button under the title, which it draws itself
-  (ENG-243). A Method page and Sources list their parts right of the page, drawn by the
-  script below, where the window has room (DA-563, DA-586). Panels are cut
+  (ENG-243). A Method page's parts are picked from a row of tabs, and Sources lists its parts right
+  of the page where the window has room (DA-563, DA-586), both drawn by the script below. Panels are cut
   from each page's own headings, so a page written in plain markdown gets them for free.
 
   Every fixed word here comes from _data/words.yml, and a page with `month_tables: true` gets
@@ -107,8 +107,8 @@
           <a class="rd-back" href="{{ "/" | relative_url }}">&larr; {{ site.data.words.all_studies | escape }}</a>
 {%- endif %}
           <div class="rd-tabs">
-            <a class="rd-tab{% if page.tab == "findings" %} rd-tab-current{% endif %}" href="{{ study.url | relative_url }}"{% if page.tab == "findings" %} aria-current="page"{% endif %}>{{ site.data.words.findings_tab | escape }}</a>
-            <a class="rd-tab{% if page.tab == "method" %} rd-tab-current{% endif %}" href="{{ study.method_url | relative_url }}"{% if page.tab == "method" %} aria-current="page"{% endif %}>{{ site.data.words.method_tab | escape }}</a>
+            <a class="rd-tab rd-tab-main{% if page.tab == "findings" %} rd-tab-current{% endif %}" href="{{ study.url | relative_url }}"{% if page.tab == "findings" %} aria-current="page"{% endif %}>{{ site.data.words.findings_tab | escape }}</a>
+            <a class="rd-tab rd-tab-ref{% if page.tab == "method" %} rd-tab-current{% endif %}" href="{{ study.method_url | relative_url }}"{% if page.tab == "method" %} aria-current="page"{% endif %}>{{ site.data.words.method_tab | escape }}</a>
           </div>
           </div>
           <div class="rd-hero"><h1 class="rd-fit">{{ study.title | escape }}</h1></div>
@@ -132,49 +132,41 @@
 {%- endif -%}
 {%- for section in sections offset: 1 %}
 {%- comment -%}
-  A Method page (DA-500) puts every item of a part in a card of its own, cut at each `### `
-  heading. Rainy, 2026-10-03: "If someone wanted to quickly go through and see a certain
-  definition, they should be able to do that pretty easily." No row of item names above the
-  cards: he turned that down the same day, "it distracts from the actual information below".
-  Each part opens and closes on a click of its heading, and starts closed so the page first
-  reads as five headings (DA-504). Rainy, 2026-10-03: "I'm also a huge fan of expandable and
-  collapsible boxes."
+  A Method page is a reference page. Its parts (Definitions, Steps, Checks, Limits) are picked from
+  one row of tabs and read one at a time, each set out in its own way: Definitions as a dictionary,
+  Steps as a numbered path, Checks as a checklist, Limits as notes. Rainy, 2026-12-31, of the cards
+  it replaces: "it seems hard to read"; then "a unique format for each section". The script below draws the tabs; without it every part shows, under its
+  own heading. The download of the numbers comes last.
 {%- endcomment -%}
 {%- assign items = section | split: '<h3 ' -%}
 {%- if page.tab == "method" and items.size > 1 %}
-{%- comment -%}
-  One button above the first part opens every part, then closes them all (DA-562), as on the
-  Findings tab. Rainy, 2026-10-05: "Approved, add it to the Method page too".
-{%- endcomment -%}
-{%- unless expand_all_drawn %}
-          <div class="rd-expand-row"><button type="button" class="rd-expand" aria-expanded="false" data-open="{{ site.data.words.expand_all | escape }}" data-close="{{ site.data.words.collapse_all | escape }}"><svg class="rd-expand-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></svg><span>{{ site.data.words.expand_all | escape }}</span></button></div>
-{%- assign expand_all_drawn = true -%}
-{%- endunless %}
 {%- assign part_id = items[0] | split: '"' -%}{%- assign part_id = part_id[1] -%}
 {%- capture part_icon -%}>{% include method-icon.html part=part_id %}{%- endcapture -%}
 {%- assign part_head = items[0] | split: '</h2>' %}
-          <details class="rd-card rd-items"><summary><h2 {{ part_head[0] | replace_first: '>', part_icon }}</h2><svg class="rd-part-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>{{ part_head[1] }}
-            <div class="rd-item-grid">
+          <section class="rd-part rd-part-{{ part_id }}"><h2 {{ part_head[0] | replace_first: '>', part_icon }}</h2>{{ part_head[1] }}
 {%- for item in items offset: 1 %}
-              <div class="rd-item"><h3 {{ item }}</div>
+{%- capture step_said -%}>{{ forloop.index }}. {%- endcapture -%}
+{%- assign item_said = item -%}{%- if part_id == "steps" -%}{%- assign item_said = item | replace_first: step_said, ">" -%}{%- endif %}
+            <div class="rd-item">{% include item-icon.html part=part_id number=forloop.index %}<h3 {{ item_said }}</div>
 {%- endfor %}
-            </div>
-          </details>
+          </section>
 {%- else %}
-{%- comment -%} A Method page's Download the Numbers heading carries the Excel mark (DA-507). {%- endcomment -%}
 {%- assign plain_section = section -%}
-{%- if page.tab == "method" and section contains 'id="download-the-numbers"' -%}
-{%- capture excel_icon -%}>{% include icons/excel.svg %}{%- endcapture -%}
-{%- assign plain_section = section | replace_first: '>', excel_icon -%}
-{%- elsif data_page.url == page.url -%}
+{%- if data_page.url == page.url -%}
 {%- comment -%} The Sources page's numbered parts each open on an icon (DA-586). {%- endcomment -%}
 {%- assign part_number = section | split: '"' -%}{%- assign part_number = part_number[1] | split: '-' | first -%}
 {%- capture data_icon -%}>{% include data-icon.html part=part_number %}{%- endcapture -%}
 {%- assign plain_section = section | replace_first: '>', data_icon -%}
 {%- endif %}
+{%- if page.tab == "method" and section contains 'id="download-the-numbers"' %}
+{%- capture download_part %}
+          <section class="rd-get"><h2 {{ plain_section }}</section>
+{%- endcapture -%}
+{%- else %}
           <section class="rd-card"><h2 {{ plain_section }}</section>
 {%- endif -%}
-{%- endfor %}
+{%- endif -%}
+{%- endfor %}{{ download_part }}
 {%- if on_front %}
           <div class="rd-studies">
 {%- comment -%}
@@ -286,50 +278,68 @@
         link.href = URL.createObjectURL(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/csv" }));
         link.hidden = false;
       });
-      anchors.add(".rd-main section h2, .rd-main section h3, .rd-main details h2, .rd-main details h3");
-      // A link to anything inside a closed Method part opens that part first (DA-504).
+      anchors.add(".rd-main section h2, .rd-main section h3");
+      // A Method page's parts, one at a time, picked from a row of tabs made from their own headings.
+      // The arrow keys, Home and End move along the row, a link to anything inside a part opens that
+      // part, and the picked part goes in the address, so it can be linked.
       (function () {
-        function openTarget() {
-          var id = decodeURIComponent(location.hash.slice(1));
-          var target = id && document.getElementById(id);
-          var part = target && target.closest("details.rd-items");
-          if (!part || part.open) return;
-          part.open = true;
-          target.scrollIntoView();
+        var parts = Array.prototype.slice.call(document.querySelectorAll(".rd-part"));
+        if (parts.length < 2) return;
+        var row = document.createElement("div");
+        row.className = "rd-pick";
+        row.setAttribute("role", "tablist");
+        row.setAttribute("aria-label", {{ site.data.words.sections_heading | jsonify }});
+        var tabs = parts.map(function (part, at) {
+          var heading = part.querySelector("h2"), tab = document.createElement("button"), icon = heading.querySelector(".rd-part-icon");
+          tab.type = "button";
+          tab.id = "pick-" + heading.id;
+          tab.setAttribute("role", "tab");
+          if (icon) { icon = icon.cloneNode(true); icon.style.color = getComputedStyle(part).getPropertyValue("--part"); tab.appendChild(icon); }
+          tab.appendChild(document.createTextNode(heading.textContent.trim()));
+          part.setAttribute("role", "tabpanel");
+          part.setAttribute("aria-labelledby", tab.id);
+          part.id = "part-" + heading.id;
+          tab.setAttribute("aria-controls", part.id);
+          tab.addEventListener("click", function () {
+            pick(at);
+            history.replaceState(null, "", "#" + heading.id);
+          });
+          row.appendChild(tab);
+          return tab;
+        });
+        function pick(chosen) {
+          parts.forEach(function (part, at) {
+            part.hidden = at !== chosen;
+            tabs[at].setAttribute("aria-selected", at === chosen ? "true" : "false");
+            tabs[at].tabIndex = at === chosen ? 0 : -1;
+          });
         }
-        openTarget();
+        row.addEventListener("keydown", function (event) {
+          var at = tabs.indexOf(document.activeElement), last = tabs.length - 1;
+          var to = { ArrowRight: at === last ? 0 : at + 1, ArrowLeft: at === 0 ? last : at - 1, Home: 0, End: last }[event.key];
+          if (at < 0 || to === undefined) return;
+          event.preventDefault();
+          tabs[to].focus();
+          tabs[to].click();
+        });
+        function openTarget() {
+          var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          var part = target && target.closest(".rd-part");
+          if (!part) return false;
+          pick(parts.indexOf(part));
+          if (target.tagName !== "H2") target.scrollIntoView();
+          return true;
+        }
+        document.querySelector(".rd-tab-method").classList.add("rd-picked");
+        parts[0].before(row);
+        if (!openTarget()) pick(0);
         window.addEventListener("hashchange", openTarget);
       })();
-      // Expand all / Collapse all on a Method page (DA-562). The label follows the parts, so a
-      // part closed by hand turns the button back to Expand all.
+      // The Sources page's part titles, to jump to, listed right of the page (DA-563, DA-586), each
+      // with its part's icon in the icon's own colour. The Findings tab lists its charts behind a
+      // button instead (ENG-243), and a Method page picks its parts from its own tabs.
       (function () {
-        var button = document.querySelector(".rd-expand");
-        if (!button) return;
-        var parts = document.querySelectorAll("details.rd-items");
-        var label = button.querySelector("span"), arrow = button.querySelector("path");
-        function allOpen() { return Array.prototype.every.call(parts, function (p) { return p.open; }); }
-        function show() {
-          var open = allOpen();
-          label.textContent = open ? button.dataset.close : button.dataset.open;
-          arrow.setAttribute("d", open ? "m7 15 5-5 5 5" : "m7 10 5 5 5-5");
-          button.setAttribute("aria-expanded", open ? "true" : "false");
-        }
-        button.addEventListener("click", function () {
-          var open = !allOpen();
-          parts.forEach(function (p) { p.open = open; });
-          show();
-        });
-        parts.forEach(function (p) { p.addEventListener("toggle", show); });
-        show();
-      })();
-      // The Method page's part titles, to jump to (DA-563), listed right of the
-      // page. The Findings tab lists its charts behind a button instead (ENG-243).
-      // DA-586: the Sources page lists its parts the same way, and each entry carries its
-      // part's icon in the icon's own colour, as the Findings tab's do. Rainy, 2026-10-08: "I feel
-      // like that should be the typical standard." The side menu never repeats them, at any width:
-      // "The Studies one should only be the pages" (DA-587).
-      (function () {
-        if (!document.querySelector(".rd-tab-method, .rd-data-page")) return;
+        if (!document.querySelector(".rd-data-page")) return;
         var parts = Array.prototype.filter.call(
           document.querySelectorAll(".rd-main > .rd-card"), function (p) { return p.querySelector("h2[id]"); });
         if (!parts.length) return;
@@ -356,7 +366,6 @@
           link.textContent = part.querySelector("h2").textContent.trim();
           link.addEventListener("click", function (event) {
             event.preventDefault();
-            if (part.tagName === "DETAILS") part.open = true;
             part.scrollIntoView({ behavior: "smooth", block: "start" });
           });
           var icon = part.querySelector("h2 svg");
@@ -380,7 +389,7 @@
         update();
       })();
       // The list on the right folds away behind a button made like the side menu's Collapse
-      // button, on a Method page and Sources, and the page remembers (DA-569).
+      // button on Sources, and the page remembers (DA-569).
       // Rainy, 2026-10-05: "it should be exactly like the one on the left, the expand/collapse
       // over there." Folded, only the button's icon is left, as on the left.
       (function () {

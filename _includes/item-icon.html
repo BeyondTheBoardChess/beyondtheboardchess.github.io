@@ -1,0 +1,7 @@
+{%- comment -%}
+  The mark beside an item on a Method page: a step's number, or a check's tick. The other parts are
+  set out in their own way and have none.
+{%- endcomment -%}
+{%- if include.part == "steps" -%}<span class="rd-item-mark" aria-hidden="true">{{ include.number }}</span>
+{%- elsif include.part == "checks" -%}<span class="rd-item-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7 10 17l-5-5"/></svg></span>
+{%- endif -%}

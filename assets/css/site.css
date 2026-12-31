@@ -63,7 +63,7 @@ body {
 
 .rd-hero { margin-bottom: 22px; }
 .markdown-body .rd-hero h1 { border: 0; margin: 0 0 10px; font-size: 2.2rem; }
-.rd-tab-findings .rd-hero h1 { text-align: center; }
+.rd-tab-findings .rd-hero h1, .rd-tab-method .rd-hero h1 { text-align: center; }
 .markdown-body .rd-hero p { color: var(--rd-ink-muted); font-size: 1.06rem; }
 
 .rd-card { background: var(--rd-surface); border: 1px solid var(--rd-line); border-radius: 14px; padding: 22px 24px; margin: 0 0 18px; }
@@ -118,7 +118,7 @@ body {
    there instead and stay in view while the page scrolls; the side menu's copy steps aside. The
    Method page draws the same two lists from its part headings. */
 .rd-chart-rail { display: none; }
-.rd-tab-method > .rd-card, .rd-data-page > .rd-card { scroll-margin-top: 20px; }
+.rd-data-page > .rd-card { scroll-margin-top: 20px; }
 /* DA-602: the site is drawn at four fifths on a computer screen, so the list fits from four fifths
    of the 1560px it needed at full size; at 1560 the list vanished on windows it used to fit. */
 @media (min-width: 1248px) {
@@ -158,10 +158,17 @@ body {
 .rd-study-top { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-bottom: 22px; }
 .markdown-body a.rd-back { margin-right: auto; color: var(--rd-cyan); font-family: var(--rd-font); font-weight: 600; font-size: .95rem; text-decoration: none; }
 .markdown-body a.rd-back:hover { text-decoration: underline; }
-.rd-tabs { display: inline-flex; flex-shrink: 0; gap: 2px; padding: 3px; border: 1px solid var(--rd-line); border-radius: 999px; background: var(--rd-well); }
-.markdown-body a.rd-tab { padding: 5px 15px; border: 1px solid transparent; border-radius: 999px; color: var(--rd-ink-muted); font-family: var(--rd-display); font-weight: 600; font-size: .88rem; text-decoration: none; transition: color .15s, border-color .15s; }
-.markdown-body a.rd-tab:not(.rd-tab-current):hover { color: #FFFFFF; border-color: var(--rd-ink-muted); }
-.markdown-body a.rd-tab.rd-tab-current { color: #FFFFFF; background: #FF3DA6; }
+/* Findings is the page a visitor came for, so it is a button; Method is the reference beside it, a
+   smaller, quieter text link, as Sources is in the top bar (David, 2026-12-31). */
+.rd-tabs { display: inline-flex; flex-shrink: 0; align-items: center; gap: 6px; }
+.markdown-body a.rd-tab { border: 1px solid transparent; color: var(--rd-ink-muted); text-decoration: none; transition: color .15s, border-color .15s; }
+.markdown-body a.rd-tab:hover { color: #FFFFFF; }
+.markdown-body a.rd-tab-main { padding: 6px 17px; border-color: var(--rd-line); border-radius: 999px; background: var(--rd-surface); color: #FFFFFF; font-family: var(--rd-display); font-weight: 600; font-size: .88rem; }
+.markdown-body a.rd-tab-main:not(.rd-tab-current):hover { border-color: var(--rd-ink-muted); }
+.markdown-body a.rd-tab-main.rd-tab-current { border-color: #FF3DA6; background: #FF3DA6; }
+.markdown-body a.rd-tab-ref { padding: 6px 10px; font-family: var(--rd-font); font-weight: 500; font-size: .86rem; }
+.markdown-body a.rd-tab-ref:hover { text-decoration: underline; text-underline-offset: 6px; }
+.markdown-body a.rd-tab-ref.rd-tab-current { color: #FFFFFF; text-decoration: underline 2px #FF3DA6; text-underline-offset: 7px; }
 
 /* The front page's links: each platform's own logo in its own colour. */
 /* The channel's links, a small row under the site's name on every page. */
@@ -243,55 +250,86 @@ a.rd-pencil svg { width: 20px; height: 20px; }
    gold box in the text. The Under Construction badge stays on the Studies page panel only (DA-462). */
 .markdown-body .rd-tab-method code { background: #FFC24B; color: #070C16; border-radius: 4px; padding: .1em .45em; font-family: var(--rd-font); font-weight: 600; font-size: .88em; white-space: normal; }
 
-/* A Method page reads at a glance (DA-500): every definition, judgement call, step, check and
-   limit is a card of its own with its name large. No row of names above the cards: Rainy turned
-   that down, "it distracts from the actual information below". Definitions, checks and limits
-   sit two to a row on a wide screen; a judgement call and a step take the full width, since each
-   reads top to bottom. In a judgement call, Why, The other choice and Does the answer change? are
-   small labels over their text, and the answer's first word (Yes, No, Barely, Only the size, Not
-   measured) is a pill. */
-/* Each part is a box that opens and closes on its heading, closed at first (DA-504). Closed, the
-   box is the heading alone; open, the heading gets its rule and the cards follow. */
-.rd-items > summary { display: flex; align-items: center; gap: 12px; list-style: none; cursor: pointer; }
-.rd-items > summary::-webkit-details-marker { display: none; }
-.markdown-body .rd-items > summary h2 { flex: 1; margin: 0; padding: 0; border: 0; }
-.rd-items[open] > summary { border-bottom: 1px solid var(--rd-line); padding-bottom: 10px; margin-bottom: 18px; }
-.rd-part-chevron { flex: none; width: 22px; height: 22px; color: var(--rd-ink-muted); transition: transform .2s ease; }
-.rd-items[open] .rd-part-chevron { transform: rotate(180deg); }
-.rd-items > summary:hover .rd-part-chevron { color: #FFFFFF; }
-/* DA-562: Expand all / Collapse all, right-aligned above the first part, the same quiet button as
-   the Findings tab's Expand all charts. */
-.rd-expand-row { display: flex; justify-content: flex-end; margin: 0 0 12px; }
-.rd-expand { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 10px; background: var(--rd-well); border: 1px solid var(--rd-line); color: var(--rd-ink-muted); font: inherit; font-size: .86rem; cursor: pointer; }
-.rd-expand:hover { border-color: var(--rd-ink-muted); color: var(--rd-ink); }
-.rd-expand:focus-visible { outline: 2px solid #FF3DA6; outline-offset: 2px; }
-.rd-expand-icon { width: 16px; height: 16px; }
-/* Each part's heading opens with a small line icon (DA-504) so the five parts tell apart at a scroll. */
-.rd-part-icon { width: 1.05em; height: 1.05em; margin-right: .45em; vertical-align: -.15em; color: #FF8C42; }
-/* Each part's icon has its own colour (Rainy, 2026-10-03: "The icons don't all have to be that blue",
-   then Definitions moved off blue to orange). */
-#judgement-calls .rd-part-icon { color: #B98CF5; }
-#steps .rd-part-icon { color: #FF3DA6; }
-#checks .rd-part-icon { color: #3DDC84; }
-#limits .rd-part-icon { color: #FFC24B; }
-.rd-item-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-.rd-items:has(#definitions, #checks, #limits) .rd-item-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
-.markdown-body .rd-item { padding: 18px 20px; border: 1px solid var(--rd-line); border-radius: 12px; background: var(--rd-well); scroll-margin-top: 24px; }
-.markdown-body .rd-item h3 { margin: 0 0 10px; padding: 0; border: 0; color: #FFFFFF; font-family: var(--rd-display); font-size: 1.25rem; line-height: 1.3; scroll-margin-top: 24px; }
+/* A Method page is a reference page: one part at a time, picked from a row of tabs, and each part set
+   out in its own way (David, 2026-12-31: "a unique format for each section"). Its text is set larger
+   than the site's own because a computer screen draws the site at four fifths (DA-602). */
+.rd-part { --part: #FF8C42; }
+.rd-part-steps { --part: #FF3DA6; }
+.rd-part-checks { --part: #3DDC84; }
+.rd-part-limits { --part: #FFC24B; }
+.rd-part-judgement-calls { --part: #B98CF5; }
+.rd-tab-method > .rd-subtext, .rd-pick, .rd-part, .rd-get { max-width: 860px; margin-inline: auto; }
+.rd-part { margin-top: 44px; }
+.rd-part[hidden] { display: none; }
+.rd-picked .rd-part > h2 { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rd-part-icon { flex: none; width: 1.05em; height: 1.05em; margin-right: .45em; vertical-align: -.15em; color: var(--part); }
+.rd-pick { display: flex; margin-top: 36px; border-bottom: 1px solid var(--rd-line); }
+.rd-pick button { flex: 1; display: inline-flex; align-items: center; justify-content: center; padding: 14px 6px; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--rd-ink-muted); font: 600 1.15rem var(--rd-display); cursor: pointer; transition: color .15s; }
+.rd-pick button:hover, .rd-pick button[aria-selected="true"] { color: #FFFFFF; }
+.rd-pick button[aria-selected="true"] { border-bottom-color: #FF3DA6; }
+.rd-pick button:focus-visible { outline: 2px solid #FF3DA6; outline-offset: -4px; border-radius: 8px; }
+.markdown-body .rd-item { position: relative; }
+.markdown-body .rd-item + .rd-item { margin-top: 38px; }
+.markdown-body .rd-item h3 { margin: 0 0 8px; padding: 0; border: 0; color: #FFFFFF; font-family: var(--rd-display); font-size: 1.5rem; font-weight: 600; line-height: 1.3; scroll-margin-top: 24px; }
+.markdown-body .rd-item p, .markdown-body .rd-item li { color: #C9D2E1; font-size: 1.3rem; line-height: 1.6; }
 .markdown-body .rd-item > :last-child { margin-bottom: 0; }
-.markdown-body .rd-item p { line-height: 1.6; }
-.markdown-body .rd-item ul { padding-left: 1.3em; }
-.rd-items:has(#judgement-calls) .rd-item ul { padding-left: 0; list-style: none; }
-.rd-items:has(#judgement-calls) .rd-item li + li { margin-top: 12px; }
-.markdown-body .rd-items:has(#judgement-calls) .rd-item li > strong:first-child { display: block; margin-bottom: 2px; color: var(--rd-ink-muted); font-family: var(--rd-display); font-size: .74rem; letter-spacing: .07em; text-transform: uppercase; }
-/* Only the answer line's verdict is a pill. A bold chart name later in a Why line is the next
-   element after that line's label too, since the words between are not elements. */
-.markdown-body .rd-items:has(#judgement-calls) .rd-item li:last-child > strong:first-child + strong { display: inline-block; margin-right: 4px; padding: 1px 10px; border-radius: 999px; background: rgba(79, 214, 238, .14); color: var(--rd-cyan); font-family: var(--rd-display); font-size: .88rem; }
+.rd-item-mark { position: absolute; left: 0; display: grid; place-items: center; border-radius: 50%; }
+
+/* Definitions: a dictionary. The term stands in its own shaded column, its meaning beside it. */
+.rd-part-definitions { overflow: hidden; border: 1px solid var(--rd-line); border-radius: 14px; background: linear-gradient(90deg, var(--rd-surface) 0 250px, transparent 250px); }
+.markdown-body .rd-part-definitions .rd-item { display: grid; grid-template-columns: 250px minmax(0, 1fr); align-items: baseline; }
+.markdown-body .rd-part-definitions .rd-item + .rd-item { margin-top: 0; border-top: 1px solid var(--rd-line); }
+.markdown-body .rd-part-definitions .rd-item h3 { grid-column: 1; margin: 0; padding: 20px 20px 20px 24px; font-size: 1.25rem; }
+.markdown-body .rd-part-definitions .rd-item > :not(h3) { grid-column: 2; margin: 0; padding: 20px 28px; }
+
+/* Steps: a numbered path, joined by a line because each follows the last. */
+.markdown-body .rd-part-steps .rd-item { padding-left: 62px; }
+.rd-part-steps .rd-item-mark { top: -3px; width: 40px; height: 40px; border: 1px solid var(--part); color: var(--part); font: 600 1.15rem var(--rd-display); }
+.rd-part-steps .rd-item:not(:last-child)::after { content: ""; position: absolute; left: 20px; top: 47px; bottom: -28px; width: 1px; background: var(--rd-line); }
+
+/* Checks: a checklist, each line ticked off. */
+.markdown-body .rd-part-checks .rd-item { padding: 24px 0 24px 58px; border-bottom: 1px solid var(--rd-line); }
+.markdown-body .rd-part-checks .rd-item + .rd-item { margin-top: 0; }
+.rd-part-checks .rd-item-mark { top: 25px; width: 32px; height: 32px; background: var(--part); color: #070C16; }
+.rd-part-checks .rd-item-mark svg { width: 19px; height: 19px; }
+
+/* Limits: notes to read before quoting a chart, each with a gold edge. */
+.markdown-body .rd-part-limits .rd-item { padding: 18px 26px 20px; border-left: 3px solid var(--part); border-radius: 0 12px 12px 0; background: color-mix(in srgb, var(--part) 6%, transparent); }
+.markdown-body .rd-part-limits .rd-item + .rd-item { margin-top: 16px; }
+.markdown-body .rd-part-limits .rd-item h3 { margin-bottom: 5px; font-size: 1.3rem; }
+
+.markdown-body .rd-get { margin-top: 56px; text-align: center; }
+.markdown-body .rd-get h2 { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.markdown-body .rd-get p { margin: 0 0 12px; color: var(--rd-ink-muted); font-size: 1.1rem; }
+@media (max-width: 1000px) {
+  .rd-pick button { font-size: 1rem; }
+  .markdown-body .rd-item h3, .markdown-body .rd-part-limits .rd-item h3 { font-size: 1.2rem; }
+  .markdown-body .rd-part-definitions .rd-item h3 { font-size: 1.1rem; }
+  .markdown-body .rd-item p, .markdown-body .rd-item li { font-size: 1.06rem; }
+  .markdown-body .rd-get p { font-size: 1rem; }
+}
+@media (max-width: 700px) {
+  .rd-pick { margin-top: 28px; }
+  .rd-pick button { padding: 12px 2px; font-size: .95rem; }
+  .rd-pick .rd-part-icon { display: none; }
+  .rd-part { margin-top: 30px; }
+  .rd-part-definitions { background: none; }
+  .markdown-body .rd-part-definitions .rd-item { grid-template-columns: minmax(0, 1fr); }
+  .markdown-body .rd-part-definitions .rd-item h3 { padding: 11px 16px; background: var(--rd-surface); }
+  .markdown-body .rd-part-definitions .rd-item > :not(h3) { grid-column: 1; padding: 11px 16px 15px; }
+  .markdown-body .rd-part-steps .rd-item { padding-left: 50px; }
+  .rd-part-steps .rd-item-mark { width: 34px; height: 34px; }
+  .rd-part-steps .rd-item:not(:last-child)::after { left: 17px; top: 40px; }
+  .markdown-body .rd-part-checks .rd-item { padding: 18px 0 18px 42px; }
+  .rd-part-checks .rd-item-mark { top: 19px; width: 26px; height: 26px; }
+  .markdown-body .rd-part-limits .rd-item { padding: 14px 16px 16px; }
+}
+@media print { .rd-pick { display: none; } .rd-part[hidden] { display: block; } }
 
 /* A Method page's opening lines sit under the title as quiet subtext, the same grey and size as
    the Studies welcome (DA-507). */
-.markdown-body .rd-subtext { margin: -8px 0 22px; }
-.markdown-body .rd-subtext p { margin-bottom: 10px; color: var(--rd-ink-muted); font-size: 1rem; line-height: 1.6; }
+.markdown-body .rd-subtext { margin-block: -8px 0; }
+.markdown-body .rd-subtext p { margin-bottom: 10px; color: var(--rd-ink-muted); font-size: 1.1rem; line-height: 1.6; text-align: center; }
 .markdown-body .rd-subtext p:last-child { margin-bottom: 0; }
 
 /* The spreadsheet download on a Method page is the site's quiet outlined button with a download
