@@ -80,7 +80,7 @@ After a losing streak, the next opponent tends to be stronger compared with the 
 
 ### Losses are less accurate than wins from the start
 
-The **How accurate is a player during a streak?** chart compares wins with losses. Players' moves were 78.1% accurate in the 1st game of a winning streak and 69.2% accurate in the 1st game of a losing streak. The gap between the lines doesn't measure what a streak does.
+The 1st game of a winning streak was already more accurate (78.1%) than the 1st game of a losing streak (69.2%). The gap between those two lines doesn't show what a streak does.
 
 ### Some players reach long streaks more often
 
@@ -88,7 +88,7 @@ Players who win or lose most of their games reach long streaks more often, so th
 
 ### Players choose how long to wait
 
-Players chose their own wait, so each group can be made up of different players. The chart about waiting between games doesn't show that a longer break makes a player win more.
+Players chose their own wait, so each group can be different players. The chart doesn't show that a longer break makes a player win more.
 
 ### It's only Lichess
 
