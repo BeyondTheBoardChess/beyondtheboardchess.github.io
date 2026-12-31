@@ -81,6 +81,13 @@
 {%- assign in_studies = on_front -%}{%- if study -%}{%- assign in_studies = true -%}{%- endif -%}
 {%- assign data_page = site.data.nav.data %}
     <div class="container-lg px-3 my-5 markdown-body">
+{%- comment -%}
+  The front page carries the logo, the channel's links and the two pages: a home icon and Sources.
+  Every other page opens on one row instead, a button home and a study's two tabs, and the logo and
+  links close the page (David, 2026-12-31: "maybe when they're in a page that's not home we hide the
+  top with my logo and links and all that too").
+{%- endcomment -%}
+{%- if on_front %}
       <div class="rd-top">
         <img src="{{ "/images/beyond-the-board-logo.png" | relative_url }}" alt="">
         <div class="rd-brand">
@@ -91,27 +98,28 @@
 {%- endfor %}
           </div>
         </div>
-{%- comment -%}
-  DA-590: the pages sit as two buttons in the top bar, and the page below takes the whole width.
-  Rainy, 2026-10-08, shown the study page without the left menu: "yes, put it live."
-{%- endcomment -%}
         <nav class="rd-topnav" aria-label="Pages">
-          <a class="rd-page rd-page-main{% if in_studies %} rd-current{% endif %}" href="{{ "/" | relative_url }}"{% if on_front %} aria-current="page"{% endif %}>{{ site.data.words.studies | escape }}</a>
-          <a class="rd-page rd-page-ref{% if data_page.url == page.url %} rd-current{% endif %}" href="{{ data_page.url | relative_url }}"{% if data_page.url == page.url %} aria-current="page"{% endif %}>{{ data_page.title | escape }}</a>
+          <a class="rd-page rd-page-home rd-current" href="{{ "/" | relative_url }}" aria-current="page" aria-label="{{ site.data.words.home | escape }}" title="{{ site.data.words.home | escape }}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></a>
+          <a class="rd-page rd-page-ref" href="{{ data_page.url | relative_url }}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>{{ data_page.title | escape }}</a>
         </nav>
       </div>
+{%- else %}
+      <div class="rd-bar">
+        <a class="rd-back" href="{{ "/" | relative_url }}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>{{ site.data.words.home | escape }}</a>
+        <a class="rd-mini" href="{{ "/" | relative_url }}"><img src="{{ "/images/beyond-the-board-logo.png" | relative_url }}" alt=""><span>{{ site.title | default: "Beyond The Board" }}</span></a>
+{%- if study %}
+        <div class="rd-tabs">
+          <a class="rd-tab rd-tab-main{% if page.tab == "findings" %} rd-tab-current{% endif %}" href="{{ study.url | relative_url }}"{% if page.tab == "findings" %} aria-current="page"{% endif %}>{{ site.data.words.findings_tab | escape }}</a>
+          <a class="rd-tab rd-tab-ref{% if page.tab == "method" %} rd-tab-current{% endif %}" href="{{ study.method_url | relative_url }}"{% if page.tab == "method" %} aria-current="page"{% endif %}>{{ site.data.words.method_tab | escape }}</a>
+        </div>
+{%- elsif data_page.url == page.url %}
+        <span class="rd-here">{{ data_page.title | escape }}</span>
+{%- endif %}
+      </div>
+{%- endif %}
       <div class="rd-layout">
         <main class="rd-main{% if page.tab %} rd-tab-{{ page.tab }}{% endif %}{% if data_page.url == page.url %} rd-data-page{% endif %}">
 {%- if study %}
-          <div class="rd-study-top">
-{%- if page.tab == "findings" %}
-          <a class="rd-back" href="{{ "/" | relative_url }}">&larr; {{ site.data.words.all_studies | escape }}</a>
-{%- endif %}
-          <div class="rd-tabs">
-            <a class="rd-tab rd-tab-main{% if page.tab == "findings" %} rd-tab-current{% endif %}" href="{{ study.url | relative_url }}"{% if page.tab == "findings" %} aria-current="page"{% endif %}>{{ site.data.words.findings_tab | escape }}</a>
-            <a class="rd-tab rd-tab-ref{% if page.tab == "method" %} rd-tab-current{% endif %}" href="{{ study.method_url | relative_url }}"{% if page.tab == "method" %} aria-current="page"{% endif %}>{{ site.data.words.method_tab | escape }}</a>
-          </div>
-          </div>
           <div class="rd-hero"><h1 class="rd-fit">{% if page.tab == "method" %}{{ site.data.words.method_title | escape }}{% else %}{{ study.title | escape }}{% endif %}</h1></div>
 {%- assign opening_text = sections[0] | strip -%}
 {%- comment -%}
@@ -159,19 +167,31 @@
 {%- endfor %}
           </section>
 {%- else %}
-{%- assign plain_section = section -%}
 {%- if data_page.url == page.url -%}
-{%- comment -%} The Sources page's numbered parts each open on an icon (DA-586). {%- endcomment -%}
+{%- comment -%}
+  The Sources page reads as the Method page does: its numbered parts are picked from a row of tabs,
+  each with its icon (DA-586), and the part's own question becomes the page's title.
+{%- endcomment -%}
 {%- assign part_number = section | split: '"' -%}{%- assign part_number = part_number[1] | split: '-' | first -%}
 {%- capture data_icon -%}>{% include data-icon.html part=part_number %}{%- endcapture -%}
-{%- assign plain_section = section | replace_first: '>', data_icon -%}
-{%- endif %}
-
-          <section class="rd-card"><h2 {{ plain_section }}</section>
+{%- assign part_title = section | split: '</h2>' | first | split: '>' | last | split: '. ' | last -%}
+{%- case part_number -%}
+{%- when "1" -%}{%- assign part_tab = site.data.words.sources_tab_result -%}
+{%- when "2" -%}{%- assign part_tab = site.data.words.sources_tab_games -%}
+{%- when "3" -%}{%- assign part_tab = site.data.words.sources_tab_checks -%}
+{%- when "4" -%}{%- assign part_tab = site.data.words.sources_tab_limits -%}
+{%- when "5" -%}{%- assign part_tab = site.data.words.sources_tab_verify -%}
+{%- when "6" -%}{%- assign part_tab = site.data.words.sources_tab_months -%}
+{%- else -%}{%- assign part_tab = part_title -%}
+{%- endcase %}
+          <section class="rd-part rd-source rd-source-{{ part_number }}" data-title="{{ part_title }}" data-tab="{{ part_tab | escape }}"><h2 {{ section | replace_first: '>', data_icon }}</section>
+{%- else %}
+          <section class="rd-card"><h2 {{ section }}</section>
+{%- endif -%}
 {%- endif -%}
 {%- endfor %}
 {%- if on_front %}
-          <div class="rd-studies">
+          <div class="rd-studies{% if site.data.nav.studies.size == 1 %} rd-studies-one{% endif %}">
 {%- comment -%}
   A card is one line of the page, so a check that finds a study by its id sees its Under
   Construction note and its video too.
@@ -185,6 +205,24 @@
 {%- endif %}
         </main>
       </div>
+{%- unless on_front %}
+      <footer class="rd-foot">
+      <div class="rd-foot-brand">
+        <img src="{{ "/images/beyond-the-board-logo.png" | relative_url }}" alt="">
+        <div class="rd-brand">
+          <a class="rd-name" href="{{ "/" | relative_url }}">{{ site.title | default: "Beyond The Board" }}</a>
+          <div class="rd-links">
+{%- for link in site.data.nav.links %}
+            <a class="rd-social" href="{{ link.url }}" aria-label="{{ link.title }}" title="{{ link.title }}" style="--rd-brand: {{ link.colour }}">{% include icons/{{ link.icon }}.svg %}</a>
+{%- endfor %}
+          </div>
+        </div>
+        </div>
+{%- unless data_page.url == page.url %}
+        <a class="rd-foot-link" href="{{ data_page.url | relative_url }}">{{ data_page.title | escape }}</a>
+{%- endunless %}
+      </footer>
+{%- endunless %}
     </div>
     <a class="rd-pencil" hidden href="https://app.pagescms.org/BeyondTheBoardChess/beyondtheboardchess.github.io/main/file/{% if page.path contains '.md' %}{{ page.path | slugify }}{% else %}words{% endif %}" title="{{ site.data.words.pencil | escape }}" aria-label="{{ site.data.words.pencil | escape }}">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -297,8 +335,8 @@
           tab.type = "button";
           tab.id = "pick-" + heading.id;
           tab.setAttribute("role", "tab");
-          if (icon) { icon = icon.cloneNode(true); icon.style.color = getComputedStyle(part).getPropertyValue("--part"); tab.appendChild(icon); }
-          tab.appendChild(document.createTextNode(heading.textContent.trim()));
+          if (icon) { icon = icon.cloneNode(true); if (!icon.style.color) icon.style.color = getComputedStyle(part).getPropertyValue("--part"); tab.appendChild(icon); }
+          tab.appendChild(document.createTextNode(part.dataset.tab || heading.textContent.trim()));
           part.setAttribute("role", "tabpanel");
           part.setAttribute("aria-labelledby", tab.id);
           part.id = "part-" + heading.id;
@@ -311,7 +349,7 @@
           return tab;
         });
         // The page's title says what the open part answers (David, 2026-12-31).
-        var title = document.querySelector(".rd-tab-method .rd-hero h1"), always = title && title.textContent;
+        var title = document.querySelector(".rd-main .rd-hero h1"), always = title && title.textContent;
         function pick(chosen) {
           if (title) { title.textContent = parts[chosen].dataset.title || always; fitTitles(); }
           parts.forEach(function (part, at) {
@@ -336,126 +374,12 @@
           if (target.tagName !== "H2") target.scrollIntoView();
           return true;
         }
-        document.querySelector(".rd-tab-method").classList.add("rd-picked");
+        document.querySelector(".rd-main").classList.add("rd-picked");
+        // With one part on show, the month table is what its tab was picked for, so it is open.
+        document.querySelectorAll(".rd-source details").forEach(function (d) { d.open = true; d.querySelector("summary").tabIndex = -1; });
         parts[0].before(row);
         if (!openTarget()) pick(0);
         window.addEventListener("hashchange", openTarget);
-      })();
-      // The Sources page's part titles, to jump to, listed right of the page (DA-563, DA-586), each
-      // with its part's icon in the icon's own colour. The Findings tab lists its charts behind a
-      // button instead (ENG-243), and a Method page picks its parts from its own tabs.
-      (function () {
-        if (!document.querySelector(".rd-data-page")) return;
-        var parts = Array.prototype.filter.call(
-          document.querySelectorAll(".rd-main > .rd-card"), function (p) { return p.querySelector("h2[id]"); });
-        if (!parts.length) return;
-        var rail = document.createElement("nav");
-        rail.className = "rd-chart-rail";
-        rail.setAttribute("aria-label", {{ site.data.words.sections_heading | jsonify }});
-        var toggle = document.createElement("button");
-        toggle.type = "button";
-        toggle.className = "rd-chart-rail-toggle";
-        toggle.setAttribute("aria-expanded", "true");
-        // DA-591: the panel icon is drawn here, since the left menu it was copied from is gone.
-        toggle.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>';
-        var word = document.createElement("span");
-        word.textContent = {{ site.data.words.menu | jsonify }};
-        toggle.appendChild(word);
-        rail.appendChild(toggle);
-        var heading = document.createElement("p");
-        heading.className = "rd-chart-rail-heading";
-        heading.textContent = {{ site.data.words.sections_heading | jsonify }};
-        rail.appendChild(heading);
-        var links = parts.map(function (part) {
-          var link = document.createElement("a");
-          link.href = "#" + part.querySelector("h2[id]").id;
-          link.textContent = part.querySelector("h2").textContent.trim();
-          link.addEventListener("click", function (event) {
-            event.preventDefault();
-            part.scrollIntoView({ behavior: "smooth", block: "start" });
-          });
-          var icon = part.querySelector("h2 svg");
-          if (icon) {
-            var copy = icon.cloneNode(true);
-            copy.setAttribute("class", "rd-chart-rail-icon");
-            copy.style.color = getComputedStyle(icon).color;
-            link.insertBefore(copy, link.firstChild);
-          }
-          rail.appendChild(link);
-          return link;
-        });
-        document.body.appendChild(rail);
-        function update() {
-          var line = Math.min(100, window.innerHeight * 0.3), current = -1;
-          parts.forEach(function (part, at) { if (part.getBoundingClientRect().top <= line) current = at; });
-          links.forEach(function (link, at) { link.classList.toggle("rd-here", at === current); });
-        }
-        window.addEventListener("scroll", update, { passive: true });
-        window.addEventListener("resize", update);
-        update();
-      })();
-      // The list on the right folds away behind a button made like the side menu's Collapse
-      // button on Sources, and the page remembers (DA-569).
-      // Rainy, 2026-10-05: "it should be exactly like the one on the left, the expand/collapse
-      // over there." Folded, only the button's icon is left, as on the left.
-      (function () {
-        var saved = null;
-        try { saved = localStorage.getItem("rd-rail-hidden"); } catch (e) {}
-        function set(hidden) {
-          document.body.classList.toggle("rd-rail-hidden", hidden);
-          document.querySelectorAll(".rd-chart-rail-toggle").forEach(function (b) {
-            b.setAttribute("aria-expanded", hidden ? "false" : "true");
-            b.title = hidden ? {{ site.data.words.show_menu | jsonify }} : {{ site.data.words.menu | jsonify }};
-          });
-          try { localStorage.setItem("rd-rail-hidden", hidden ? "1" : "0"); } catch (e) {}
-        }
-        if (saved === "1") document.body.classList.add("rd-rail-hidden");
-        document.addEventListener("click", function (event) {
-          var button = event.target.closest && event.target.closest(".rd-chart-rail-toggle");
-          if (button) set(!document.body.classList.contains("rd-rail-hidden"));
-        });
-        // The list's Collapse button sits level with the page's first row, and the list sticks near
-        // the top of the window once that row scrolls away (DA-569, DA-590).
-        var left = document.querySelector(".rd-main");
-        function level() {
-          if (!left) return;
-          var top = Math.max(24, Math.round(left.getBoundingClientRect().top));
-          // A computer screen draws the site at four fifths (DA-602), and a measured place on the
-          // screen is set back on the page in the page's own, smaller, pixels.
-          var zoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
-          document.querySelectorAll(".rd-chart-rail").forEach(function (rail) {
-            rail.style.top = top / zoom + "px";
-            rail.style.maxHeight = (window.innerHeight - top - 24) / zoom + "px";
-          });
-        }
-        window.addEventListener("scroll", level, { passive: true });
-        window.addEventListener("resize", level);
-        window.addEventListener("load", level);
-        // A list drawn after this runs is put level too.
-        new MutationObserver(level).observe(document.body, { childList: true });
-        level();
-      })();
-      // Room below the Sources page's last part, so that clicking any entry in its list, the
-      // last one included, scrolls that part's heading to the top of the window (DA-468). The
-      // list itself lights the part being read (DA-586).
-      (function () {
-        var main = document.querySelector(".rd-data-page");
-        if (!main) return;
-        var headings = main.querySelectorAll(".rd-main > .rd-card > h2[id]");
-        if (!headings.length) return;
-        var last = headings[headings.length - 1];
-        function makeRoom() {
-          var room = parseFloat(main.style.paddingBottom) || 0;
-          var page = document.documentElement.scrollHeight - room;
-          var top = last.getBoundingClientRect().top + window.scrollY -
-            (parseFloat(getComputedStyle(last).scrollMarginTop) || 0);
-          var zoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
-          main.style.paddingBottom = Math.max(0, Math.ceil((top + window.innerHeight - page) / zoom)) + "px";
-        }
-        makeRoom();
-        if ("ResizeObserver" in window) new ResizeObserver(makeRoom).observe(main);
-        window.addEventListener("load", makeRoom);
-        window.addEventListener("resize", makeRoom);
       })();
     </script>
   </body>

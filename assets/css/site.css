@@ -63,7 +63,7 @@ body {
 
 .rd-hero { margin-bottom: 22px; }
 .markdown-body .rd-hero h1 { border: 0; margin: 0 0 10px; font-size: 2.2rem; }
-.rd-tab-findings .rd-hero h1, .rd-tab-method .rd-hero h1 { text-align: center; }
+.rd-tab-findings .rd-hero h1, .rd-tab-method .rd-hero h1, .rd-data-page .rd-hero { text-align: center; }
 .markdown-body .rd-hero p { color: var(--rd-ink-muted); font-size: 1.06rem; }
 
 .rd-card { background: var(--rd-surface); border: 1px solid var(--rd-line); border-radius: 14px; padding: 22px 24px; margin: 0 0 18px; }
@@ -109,39 +109,6 @@ body {
   .rd-top { flex-wrap: wrap; }
   .rd-topnav { margin-left: 0; width: 100%; }
 }
-/* DA-563: a study page's own list under the Studies list (the Findings tab draws its chart titles
-   here), one step further in than the studies so it reads as the open study's list. */
-.rd-chart-menu { margin-left: 28px; }
-.markdown-body .rd-chart-menu a { line-height: 1.35; }
-/* Rainy, the same night: "maybe in the dead space on the left or the right, where it could be easily
-   viewed". On a window wide enough to have empty space right of the page, a page's part titles sit
-   there instead and stay in view while the page scrolls; the side menu's copy steps aside. The
-   Method page draws the same two lists from its part headings. */
-.rd-chart-rail { display: none; }
-.rd-data-page > .rd-card { scroll-margin-top: 20px; }
-/* DA-602: the site is drawn at four fifths on a computer screen, so the list fits from four fifths
-   of the 1560px it needed at full size; at 1560 the list vanished on windows it used to fit. */
-@media (min-width: 1248px) {
-  .rd-chart-menu { display: none; }
-  .rd-chart-rail { display: flex; flex-direction: column; position: fixed; top: 96px; left: calc(50% + 594px); width: calc(50% - 614px); max-width: 280px; max-height: calc(100vh - 140px); overflow-y: auto; padding-left: 14px; border-left: 1px solid var(--rd-line); font-family: var(--rd-font); }
-  .rd-chart-rail .rd-chart-rail-heading { margin: 14px 0 8px; padding: 0 10px; color: var(--rd-ink-muted); font-family: var(--rd-display); font-weight: 600; font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; }
-  /* DA-569: the list folds away behind a button made like the side menu's Collapse button (same
-     box, icon and word, the icon turned to face this side); folded, only the icon is left. */
-  .rd-chart-rail-toggle { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-left: 10px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--rd-line); background: transparent; color: var(--rd-ink-muted); font: 600 .9rem var(--rd-display); cursor: pointer; }
-  .rd-chart-rail-toggle:hover { color: #FFFFFF; border-color: var(--rd-ink-muted); }
-  .rd-chart-rail-toggle:focus-visible { outline: 2px solid #FF3DA6; outline-offset: 2px; }
-  .rd-chart-rail-toggle svg { width: 18px; height: 18px; transform: scaleX(-1); }
-  body.rd-rail-hidden .rd-chart-rail { border-left-color: transparent; }
-  body.rd-rail-hidden .rd-chart-rail-toggle { padding: 8px; }
-  body.rd-rail-hidden .rd-chart-rail-toggle span,
-  body.rd-rail-hidden .rd-chart-rail-heading,
-  body.rd-rail-hidden .rd-chart-rail a { display: none; }
-  .rd-chart-rail a { padding: 6px 10px; border-radius: 8px; color: #8A94AC; font-size: .84rem; line-height: 1.35; text-decoration: none; }
-  .rd-chart-rail a:hover, .rd-chart-rail a.rd-here { color: var(--rd-cyan); }
-  /* DA-586: each entry is led by its part's own icon. */
-  .rd-chart-rail a:has(.rd-chart-rail-icon) { display: flex; align-items: center; gap: 8px; }
-  .rd-chart-rail-icon { flex: none; width: 16px; height: 16px; }
-}
 .rd-main { min-width: 0; }
 .markdown-body .rd-main h1, .markdown-body .rd-main h2 { scroll-margin-top: 24px; }
 /* Words only a screen reader hears. */
@@ -155,11 +122,6 @@ body {
 /* Since DA-501 the way back is a quiet rounded button in the switch's own outline, so the row
    reads as one set of controls. No line runs under the row (DA-600): the header's line sits just
    above it, and a second one stacked the two. */
-.rd-study-top { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-bottom: 22px; }
-.markdown-body a.rd-back { margin-right: auto; color: var(--rd-cyan); font-family: var(--rd-font); font-weight: 600; font-size: .95rem; text-decoration: none; }
-.markdown-body a.rd-back:hover { text-decoration: underline; }
-/* Findings is the page a visitor came for, so it is a button; Method is the reference beside it, a
-   smaller, quieter text link, as Sources is in the top bar (David, 2026-12-31). */
 .rd-tabs { display: inline-flex; flex-shrink: 0; align-items: center; gap: 6px; }
 .markdown-body a.rd-tab { border: 1px solid transparent; color: var(--rd-ink-muted); text-decoration: none; transition: color .15s, border-color .15s; }
 .markdown-body a.rd-tab:hover { color: #FFFFFF; }
@@ -189,7 +151,7 @@ body {
    Only the look is set here; the words stay Rainy's, from the pencil. */
 .markdown-body .rd-welcome { position: relative; margin-bottom: 0; padding-bottom: 30px; }
 .markdown-body .rd-welcome h1 { margin-bottom: 10px; }
-.markdown-body .rd-welcome p { margin-bottom: 10px; color: var(--rd-ink-muted); font-size: 1rem; line-height: 1.6; }
+.markdown-body .rd-welcome p { margin-bottom: 10px; color: var(--rd-ink-muted); font-size: 1.2rem; line-height: 1.6; }
 .markdown-body .rd-welcome p:last-child { margin-bottom: 0; }
 .markdown-body .rd-welcome + .rd-studies { margin-top: 24px; }
 
@@ -243,7 +205,7 @@ a.rd-pencil svg { width: 20px; height: 20px; }
 /* Phones: a question too long for one line wraps at a size that still reads as a title. Last in
    the file so it wins. */
 @media (max-width: 900px) {
-  .markdown-body .rd-hero h1.rd-fit { font-size: 1.6rem; }
+  .markdown-body .rd-hero h1.rd-fit, .markdown-body .rd-data-page .rd-hero h1 { font-size: 1.6rem; }
 }
 
 /* The Method tab of a study that isn't finished (DA-461): each number still being counted is a
@@ -258,7 +220,7 @@ a.rd-pencil svg { width: 20px; height: 20px; }
 .rd-part-checks { --part: #3DDC84; }
 .rd-part-limits { --part: #FFC24B; }
 .rd-part-judgement-calls { --part: #B98CF5; }
-.rd-tab-method > .rd-subtext, .rd-pick, .rd-part { max-width: 860px; margin-inline: auto; }
+.rd-tab-method > .rd-subtext, .rd-data-page > .rd-hero, .rd-pick, .rd-part { max-width: 860px; margin-inline: auto; }
 .rd-part { margin-top: 44px; }
 .rd-part[hidden] { display: none; }
 .rd-picked .rd-part > h2 { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -351,3 +313,73 @@ a.rd-pencil svg { width: 20px; height: 20px; }
 .markdown-body a.rd-btn[download]::before { content: ""; width: 18px; height: 18px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12'/%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3Cpath d='M5 21h14'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12'/%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3Cpath d='M5 21h14'/%3E%3C/svg%3E") center / contain no-repeat; }
 
 /* The Excel mark before a Method page's Download the Numbers heading, sized like the parts' icons (DA-507). */
+
+/* The top of the page. The front page has a home icon and Sources, each with its icon; every other
+   page has one row, a button home in the logo's blue and a study's two tabs. */
+.markdown-body .rd-topnav a.rd-page { display: inline-flex; align-items: center; gap: 8px; }
+.rd-topnav svg { width: 1.15em; height: 1.15em; }
+.markdown-body .rd-topnav a.rd-page-home { padding: 10px; }
+.markdown-body .rd-topnav a.rd-page-home svg { width: 22px; height: 22px; }
+.rd-bar { display: flex; align-items: center; gap: 16px; margin-bottom: 34px; }
+.markdown-body a.rd-back { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px 7px 10px; border: 1px solid rgba(79, 214, 238, .55); border-radius: 999px; background: rgba(79, 214, 238, .07); color: var(--rd-cyan); font-family: var(--rd-display); font-weight: 600; font-size: .95rem; text-decoration: none; transition: background .15s, border-color .15s; }
+.markdown-body a.rd-back:hover { border-color: var(--rd-cyan); background: rgba(79, 214, 238, .16); }
+.markdown-body a.rd-back:focus-visible { outline: 2px solid #FF3DA6; outline-offset: 2px; }
+.rd-back svg { width: 18px; height: 18px; }
+.rd-bar .rd-tabs, .rd-here { margin-left: auto; }
+.rd-here { padding: 6px 10px; color: #FFFFFF; font-weight: 500; font-size: .9rem; text-decoration: underline 2px #FF3DA6; text-underline-offset: 7px; }
+.markdown-body a.rd-mini { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
+.rd-mini img { width: 30px; height: 30px; border-radius: 7px; }
+.rd-mini span, .rd-foot a.rd-name { background: var(--rd-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: var(--rd-display); font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+.rd-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--rd-line); }
+.rd-foot-brand { display: flex; align-items: center; gap: 12px; }
+.rd-foot-brand img { width: 40px; height: 40px; border-radius: 9px; }
+.markdown-body a.rd-foot-link { color: var(--rd-ink-muted); font-size: .95rem; }
+
+/* One question on the site: its card takes the row, the picture beside the question. */
+@media (min-width: 701px) {
+  .rd-studies-one { grid-template-columns: minmax(0, 1fr); }
+  .rd-studies-one .rd-study { flex-direction: row; }
+  .rd-studies-one .rd-study-art { flex: 0 0 52%; display: grid; align-items: center; border-bottom: 0; border-right: 1px solid var(--rd-line); }
+  .rd-studies-one .rd-study-body { justify-content: center; gap: 24px; padding: 32px 36px; }
+  .markdown-body .rd-studies-one .rd-study h2 { font-size: 1.75rem; }
+  .rd-studies-one .rd-study-buttons { margin-top: 0; }
+  .markdown-body .rd-studies-one a.rd-study-button { min-height: 48px; font-size: 1.05rem; }
+}
+
+/* A link straight to a section opens at the top of the page, title and tabs in view. */
+.markdown-body .rd-main.rd-picked .rd-part > h2 { scroll-margin-top: 700px; }
+
+/* Sources: the Method page's tabs, with each list set out as its steps are. */
+.rd-data-page .rd-pick button { font-size: 1.08rem; }
+.markdown-body .rd-source p { color: #C9D2E1; font-size: 1.3rem; line-height: 1.6; }
+.markdown-body .rd-source-1 p { text-align: center; }
+.markdown-body .rd-source-1 p:first-of-type { color: #FFFFFF; font-size: 1.6rem; }
+.markdown-body .rd-source ol, .markdown-body .rd-source ul { margin: 0; padding: 0; list-style: none; counter-reset: said; }
+.markdown-body .rd-source li { position: relative; margin: 0; padding: 22px 0 22px 62px; border-bottom: 1px solid var(--rd-line); color: #C9D2E1; font-size: 1.3rem; line-height: 1.6; }
+.markdown-body .rd-source li:last-child { border-bottom: 0; }
+.markdown-body .rd-source ol > li::before { counter-increment: said; content: counter(said); position: absolute; left: 0; top: 20px; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #FF3DA6; border-radius: 50%; color: #FF3DA6; font: 600 1.15rem var(--rd-display); }
+.markdown-body .rd-source ul > li::before { content: ""; position: absolute; left: 8px; top: 29px; width: 22px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFC24B' stroke-width='2.4'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m5.5 5.5 13 13'/%3E%3C/svg%3E") center / contain no-repeat; }
+.rd-source-6 { max-width: none; }
+/* Its tab opens the table, so the line above it is said plainly, with nothing to open. */
+.markdown-body .rd-picked .rd-source summary { list-style: none; text-align: center; font-size: 1.3rem; pointer-events: none; }
+.rd-picked .rd-source summary::-webkit-details-marker, .rd-picked .rd-open-for { display: none; }
+.rd-picked .rd-source details p { margin: 14px 0 22px; text-align: center; }
+.markdown-body .rd-source details p a.rd-btn { margin: 0; font-size: 1rem; }
+.markdown-body .rd-picked .rd-source table { width: max-content; max-width: 100%; margin-inline: auto; }
+.markdown-body .rd-source table { display: block; overflow-x: auto; }
+.markdown-body .rd-source table tr, .markdown-body .rd-source table tr:nth-child(2n) { background: var(--rd-well); border-color: var(--rd-line); }
+.markdown-body .rd-source table td, .markdown-body .rd-source table th { border-color: var(--rd-line); }
+.markdown-body .rd-source td:first-child { white-space: nowrap; }
+@media (max-width: 1000px) {
+  .markdown-body .rd-source p, .markdown-body .rd-source li { font-size: 1.06rem; }
+  .markdown-body .rd-source-1 p:first-of-type { font-size: 1.25rem; }
+}
+@media (max-width: 700px) {
+  .rd-mini span { display: none; }
+  .rd-bar { gap: 12px; margin-bottom: 28px; }
+  .markdown-body .rd-welcome p { font-size: 1.06rem; }
+  .rd-data-page .rd-pick button { padding: 12px 0; font-size: .84rem; }
+  .markdown-body .rd-source li { padding: 18px 0 18px 52px; }
+  .markdown-body .rd-source ol > li::before { top: 16px; width: 34px; height: 34px; font-size: 1rem; }
+  .markdown-body .rd-source ul > li::before { left: 6px; top: 21px; }
+}

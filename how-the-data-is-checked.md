@@ -34,4 +34,4 @@ Every data question on this site is answered from the same games. This page show
 
 1. Download any month from the [Lichess Database](https://database.lichess.org/standard/). Lichess also publishes [how many games are in each one](https://database.lichess.org/standard/counts.txt).
 2. Work out the file's SHA-256 fingerprint. It's a code that comes out completely different if even one character of the file changes.
-3. Compare it with the last column of the table below, or with [the list Lichess publishes](https://database.lichess.org/standard/sha256sums.txt). Click a fingerprint to see the whole code and copy it.
+3. Compare it with the last column of the table under Months, or with [the list Lichess publishes](https://database.lichess.org/standard/sha256sums.txt). Click a fingerprint to see the whole code and copy it.

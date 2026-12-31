@@ -1,8 +1,5 @@
-studies: What the Data Says
 findings_tab: Findings
 method_tab: Method
-menu: Collapse
-show_menu: Expand
 method_title: How I Got the Numbers
 method_title_definitions: What Each Term Means
 method_title_steps: How I Got the Numbers
@@ -12,12 +9,18 @@ sections_heading: Sections
 no_studies_title: Nothing Here Yet
 no_studies_text: Each question gets a page here with the answer, the
   games it used, and how every number was worked out.
+sources_tab_result: Result
+sources_tab_games: Games
+sources_tab_checks: Checks
+sources_tab_limits: Limits
+sources_tab_verify: Verify
+sources_tab_months: Months
 months_heading: 6. How Did Each Month Compare?
 months_summary_bold: All {months} months matched.
 months_summary_rest: Open for the numbers and each file's fingerprint.
 months_download: Download the table
 months_no_fingerprint: not recorded
-all_studies: What the Data Says
+home: Home
 see_the_charts: See the charts
 watch_on_youtube: Watch on YouTube
 opens_in_a_new_tab: opens in a new tab

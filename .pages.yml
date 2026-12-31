@@ -87,12 +87,9 @@ content:
     path: _data/words.yml
     format: yaml
     fields:
-      - { name: studies, label: "Menu: link to the front page", type: string }
       - { name: findings_tab, label: "Study page: Findings tab", type: string }
       - { name: method_tab, label: "Study page: Method tab", type: string }
-      - { name: menu, label: "Menu button, while the menu is open", type: string }
       - { name: hide_menu, label: "Menu button hint when the menu is open", type: string }
-      - { name: show_menu, label: "Menu button hint when the menu is collapsed (the button is just its icon then)", type: string }
       - { name: method_title, label: "Method page: its title, for a section with none of its own", type: string }
       - { name: method_title_definitions, label: "Method page: title while Definitions is open", type: string }
       - { name: method_title_steps, label: "Method page: title while Steps is open", type: string }
@@ -108,7 +105,13 @@ content:
       - { name: months_summary_rest, label: "Sources page: month table, words after the bold", type: string }
       - { name: months_download, label: "Sources page: button that downloads the month table", type: string }
       - { name: months_no_fingerprint, label: "Sources page: month table, in place of a fingerprint nobody recorded", type: string }
-      - { name: all_studies, label: "Findings tab: link back to the front page, across from the Findings and Method buttons", type: string }
+      - { name: home, label: "The button back to the front page", type: string }
+      - { name: sources_tab_result, label: "Sources page: tab 1", type: string }
+      - { name: sources_tab_games, label: "Sources page: tab 2", type: string }
+      - { name: sources_tab_checks, label: "Sources page: tab 3", type: string }
+      - { name: sources_tab_limits, label: "Sources page: tab 4", type: string }
+      - { name: sources_tab_verify, label: "Sources page: tab 5", type: string }
+      - { name: sources_tab_months, label: "Sources page: tab 6", type: string }
       - { name: see_the_charts, label: "What the Data Says page: a study's button to its charts", type: string }
       - { name: watch_on_youtube, label: "What the Data Says page: a study's button to its video", type: string }
       - { name: opens_in_a_new_tab, label: "What the Data Says page: what a screen reader adds to the video's button", type: string }

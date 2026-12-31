@@ -8,7 +8,7 @@
 {% if checks.say.failing %}{{ checks.say.failing }}
 
 {% endif %}<details markdown="1">
-<summary><b>{% if checks.say.summary %}{{ checks.say.summary | escape }}{% else %}{{ site.data.words.months_summary_bold | escape }}{% endif %}</b> {{ site.data.words.months_summary_rest | escape }}</summary>
+<summary><b>{% if checks.say.summary %}{{ checks.say.summary | escape }}{% else %}{{ site.data.words.months_summary_bold | escape }}{% endif %}</b> <span class="rd-open-for">{{ site.data.words.months_summary_rest | escape }}</span></summary>
 
 <p><a class="rd-btn rd-download" href="#" download="lichess-months-and-fingerprints.csv" hidden>{{ site.data.words.months_download | escape }}</a></p>
 
