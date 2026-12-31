@@ -136,7 +136,7 @@
   one row of tabs and read one at a time, each set out in its own way: Definitions as a dictionary,
   Steps as a numbered path, Checks as a checklist, Limits in two columns. Rainy, 2026-12-31, of the cards
   it replaces: "it seems hard to read"; then "a unique format for each section". The script below draws the tabs; without it every part shows, under its
-  own heading. The download of the numbers sits above the tabs, since it belongs to every part.
+  own heading. The one line above the tabs carries the link to the numbers.
 {%- endcomment -%}
 {%- assign items = section | split: '<h3 ' -%}
 {%- if page.tab == "method" and items.size > 1 %}
@@ -158,12 +158,8 @@
 {%- capture data_icon -%}>{% include data-icon.html part=part_number %}{%- endcapture -%}
 {%- assign plain_section = section | replace_first: '>', data_icon -%}
 {%- endif %}
-{%- if page.tab == "method" and section contains 'id="download-the-numbers"' %}
 
-          <section class="rd-get"><h2 {{ plain_section }}</section>
-{%- else %}
           <section class="rd-card"><h2 {{ plain_section }}</section>
-{%- endif -%}
 {%- endif -%}
 {%- endfor %}
 {%- if on_front %}
