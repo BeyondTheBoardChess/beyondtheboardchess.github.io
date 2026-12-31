@@ -13,7 +13,20 @@
   --rd-gradient: linear-gradient(100deg, #FF3DA6 0%, #B98CF5 52%, #4FD6EE 100%);
   --rd-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --rd-font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* The top of every page: its title, the sentence under it and the row of numbers. Every page reads
+     these, the charts through their own sheet too, so one change here changes them all (David,
+     2026-12-31, of the four pages' titles: "if those formatting isnt' linked it probably should be").
+     A question is too long for one line, so it has a size of its own and takes two. */
+  --rd-title: clamp(1.55rem, 7.8vw, 3.4rem);
+  --rd-title-question: clamp(1.6rem, 5vw, 2.7rem);
+  --rd-sub: 1.3rem;
+  --rd-sub-ink: #C9D2E1;
+  --rd-totals: 1.6rem;
 }
+@media (max-width: 1100px) { :root { --rd-totals: 1.25rem; } }
+@media (max-width: 700px) { :root { --rd-sub: 1.1rem; } }
+@media (max-width: 640px) { :root { --rd-totals: 1.35rem; } }
 
 /* The glow is painted on the whole page, not the body: the body starts below the container's
    top margin, so a glow painted there began with a hard edge across the top of the logo. */
@@ -35,6 +48,8 @@ body {
   color: var(--rd-ink);
   font-family: var(--rd-font);
 }
+/* The theme sets a page's words in the computer's own font, so they are put back in the site's. */
+.markdown-body { font-family: var(--rd-font); }
 
 /* DA-592: on a wide screen the page is lit from its edges: a soft pink glow upper left, the logo's
    blue lower right and a trace of cyan lower left, each fading smoothly to the page's own dark.
@@ -61,10 +76,12 @@ body {
 .rd-top img { width: 48px; height: 48px; border-radius: 10px; }
 .rd-top a.rd-name { font-family: var(--rd-display); font-weight: 700; font-size: 1.35rem; background: var(--rd-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; text-decoration: none; }
 
-.rd-hero { margin-bottom: 22px; }
-.markdown-body .rd-hero h1 { border: 0; margin: 0 0 10px; font-size: 2.2rem; }
-.rd-tab-findings .rd-hero h1, .rd-tab-method .rd-hero h1, .rd-data-page .rd-hero { text-align: center; }
-.markdown-body .rd-hero p { color: var(--rd-ink-muted); font-size: 1.06rem; }
+.rd-hero { padding: 40px 0; text-align: center; }
+.markdown-body .rd-hero h1 { margin: 0; padding: 0; border: 0; font-size: var(--rd-title); line-height: 1.1; text-wrap: balance; }
+.markdown-body .rd-hero h1.rd-question { font-size: var(--rd-title-question); line-height: 1.15; }
+.markdown-body .rd-hero p { margin: 16px 0 0; color: var(--rd-sub-ink); font-size: var(--rd-sub); line-height: 1.5; text-wrap: balance; }
+/* The charts draw the question's sentence and numbers themselves, straight after the title. */
+.rd-tab-findings .rd-hero { padding-bottom: 8px; }
 
 .rd-card { background: var(--rd-surface); border: 1px solid var(--rd-line); border-radius: 14px; padding: 22px 24px; margin: 0 0 18px; }
 .rd-card > :last-child { margin-bottom: 0; }
@@ -143,16 +160,12 @@ body {
 
 
 
-/* The front page opens on its title, one sentence and two numbers, all centered like the question
-   pages (David, 2026-12-31, picking the third of three designs). The words are changed with the pencil. */
-.markdown-body .rd-welcome { position: relative; margin: 0; padding: 44px 0; text-align: center; }
-.markdown-body .rd-welcome h1 { margin: 0; padding: 0; border: 0; font-size: 3.4rem; line-height: 1.1; }
-.markdown-body .rd-welcome p { margin: 16px auto 0; color: #C9D2E1; font-family: var(--rd-font); font-size: 1.3rem; line-height: 1.5; }
-.rd-totals { display: flex; margin-top: 34px; padding: 18px 0; border-block: 1px solid var(--rd-line); font-family: var(--rd-display); font-size: 1.5rem; font-weight: 500; line-height: 1.15; color: var(--rd-cyan); }
+/* The front page's two numbers, set as the three on a question's charts are (David, 2026-12-31, picking
+   the third of three designs). */
+.rd-totals { display: flex; margin-top: 34px; padding: 18px 0; border-block: 1px solid var(--rd-line); font-family: var(--rd-display); font-size: var(--rd-totals); font-weight: 500; line-height: 1.15; color: var(--rd-cyan); }
 .rd-totals span { flex: 1; }
 .rd-totals span + span { border-left: 1px solid var(--rd-line); }
 .rd-totals b { font-weight: 700; color: var(--rd-ink); }
-.markdown-body .rd-welcome + .rd-studies { margin-top: 0; }
 
 /* The studies are cards in a grid, three to a row on a computer and one on a phone, so a study is
    found by its picture and its question at a glance (ENG-243). It replaces the one wide tile a study
@@ -201,12 +214,6 @@ a.rd-pencil { position: fixed; right: 16px; bottom: 16px; z-index: 10; display: 
 a.rd-pencil[hidden] { display: none; }
 a.rd-pencil svg { width: 20px; height: 20px; }
 
-/* Phones: a question too long for one line wraps at a size that still reads as a title. Last in
-   the file so it wins. */
-@media (max-width: 900px) {
-  .markdown-body .rd-hero h1.rd-fit, .markdown-body .rd-data-page .rd-hero h1 { font-size: 1.6rem; }
-}
-
 /* The Method tab of a study that isn't finished (DA-461): each number still being counted is a
    gold box in the text. The Under Construction badge stays on the Studies page panel only (DA-462). */
 .markdown-body .rd-tab-method code { background: #FFC24B; color: #070C16; border-radius: 4px; padding: .1em .45em; font-family: var(--rd-font); font-weight: 600; font-size: .88em; white-space: normal; }
@@ -219,7 +226,6 @@ a.rd-pencil svg { width: 20px; height: 20px; }
 .rd-part-checks { --part: #3DDC84; }
 .rd-part-limits { --part: #FFC24B; }
 .rd-part-judgement-calls { --part: #B98CF5; }
-.rd-tab-method > .rd-subtext, .rd-data-page > .rd-hero, .rd-pick, .rd-part { max-width: 860px; margin-inline: auto; }
 .rd-part { margin-top: 44px; }
 .rd-part[hidden] { display: none; }
 .markdown-body .rd-picked .rd-part > h2 { grid-column: 1 / -1; margin: 0 0 14px; padding: 0; border: 0; color: #FFFFFF; font-size: 1.7rem; text-align: center; }
@@ -227,7 +233,7 @@ a.rd-pencil svg { width: 20px; height: 20px; }
 .markdown-body .rd-picked .rd-part-steps > h2 { margin-bottom: 30px; }
 .markdown-body .rd-picked .rd-part-checks .rd-item:last-child { padding-bottom: 0; border-bottom: 0; }
 .rd-part-icon { flex: none; width: 1.05em; height: 1.05em; margin-right: .45em; vertical-align: -.15em; color: var(--part); }
-.rd-pick { display: flex; gap: 4px; margin-top: 36px; }
+.rd-pick { display: flex; gap: 4px; }
 .rd-pick button { flex: 1; display: inline-flex; align-items: center; justify-content: center; padding: 15px 6px 14px; margin-bottom: -1px; border: 1px solid transparent; border-bottom: 0; border-radius: 12px 12px 0 0; background: none; color: var(--rd-ink-muted); font: 600 1.15rem var(--rd-display); cursor: pointer; transition: color .15s; }
 .rd-pick button:hover, .rd-pick button[aria-selected="true"] { color: #FFFFFF; }
 /* The open tab is one piece with the box under it, so a section reads as a part of the page. */
@@ -288,7 +294,6 @@ a.rd-pencil svg { width: 20px; height: 20px; }
   .markdown-body .rd-item p, .markdown-body .rd-item li, .markdown-body .rd-part-limits .rd-item p { font-size: 1.06rem; }
 }
 @media (max-width: 700px) {
-  .rd-pick { margin-top: 28px; }
   .rd-pick button { padding: 12px 2px; font-size: .95rem; }
   .rd-pick .rd-part-icon { display: none; }
   .rd-part { margin-top: 30px; }
@@ -302,14 +307,12 @@ a.rd-pencil svg { width: 20px; height: 20px; }
   .rd-part-checks .rd-item-mark { top: 19px; width: 26px; height: 26px; }
   .rd-part-limits { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
+@media (max-width: 640px) {
+  .rd-totals { flex-direction: column; gap: 8px; margin-top: 24px; }
+  .rd-totals span + span { border-left: 0; }
+}
 @media print { .rd-pick { display: none; } .rd-part[hidden] { display: block; } }
 .rd-part-limits[hidden] { display: none; }
-
-/* A Method page's opening lines sit under the title as quiet subtext, the same grey and size as
-   the Studies welcome (DA-507). */
-.markdown-body .rd-subtext { margin-block: -8px 0; }
-.markdown-body .rd-subtext p { margin-bottom: 10px; color: var(--rd-ink-muted); font-size: 1.1rem; line-height: 1.6; text-align: center; }
-.markdown-body .rd-subtext p:last-child { margin-bottom: 0; }
 
 /* The spreadsheet download on a Method page is the site's quiet outlined button with a download
    arrow (DA-507); Rainy found the filled one too loud. */
@@ -375,11 +378,7 @@ a.rd-pencil svg { width: 20px; height: 20px; }
 @media (max-width: 700px) {
   .rd-mini span { display: none; }
   .rd-bar { gap: 12px; margin-bottom: 28px; }
-  .markdown-body .rd-welcome { padding: 24px 0 30px; }
-  .markdown-body .rd-welcome h1 { font-size: 2.3rem; }
-  .markdown-body .rd-welcome p { font-size: 1.1rem; }
-  .rd-totals { flex-direction: column; gap: 6px; margin-top: 22px; padding: 14px 0; font-size: 1.2rem; }
-  .rd-totals span + span { border-left: 0; }
+  .rd-hero { padding: 24px 0 28px; }
   .rd-tabs { gap: 16px; }
   .markdown-body a.rd-tab { font-size: .86rem; }
   .rd-tab svg { display: none; }

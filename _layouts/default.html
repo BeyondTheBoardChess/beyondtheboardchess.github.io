@@ -118,15 +118,11 @@
       <div class="rd-layout">
         <main class="rd-main{% if page.tab %} rd-tab-{{ page.tab }}{% endif %}{% if data_page.url == page.url %} rd-data-page{% endif %}">
 {%- if study %}
-          <div class="rd-hero"><h1 class="rd-fit">{% if page.tab == "method" %}{{ site.data.words.method_title | escape }}{% else %}{{ study.title | escape }}{% endif %}</h1></div>
-{%- assign opening_text = sections[0] | strip -%}
-{%- comment -%}
-  A Method page's opening lines are the title's quiet subtext, like the Studies welcome and the
-  Findings summary, not a box (DA-507). Rainy, 2026-10-03: "make this subtext like my other site pages."
-{%- endcomment -%}
-{%- if opening_text != "" and page.tab == "method" %}
-          <div class="rd-subtext">{{ sections[0] }}</div>
-{%- elsif opening_text != "" %}
+{%- assign opening_text = sections[0] | strip %}
+          <div class="rd-hero"><h1{% unless page.tab == "method" %} class="rd-question"{% endunless %}>{% if page.tab == "method" %}{{ site.data.words.method_title | escape }}{% else %}{{ study.title | escape }}{% endif %}</h1>
+{%- comment -%} A Method page's opening line sits under its title, as every page's does (DA-507). {%- endcomment -%}
+{%- if page.tab == "method" %}{{ sections[0] }}{% endif %}</div>
+{%- if page.tab != "method" and opening_text != "" %}
           <section class="rd-card">{{ sections[0] }}</section>
 {%- endif -%}
 {%- elsif on_front %}
@@ -259,26 +255,6 @@
           panels.forEach(function (el) { io.observe(el); });
         })();
       })();
-      // A study's question stays on one line: its size comes down until it fits, and only a
-      // screen too narrow for it at a readable size lets it wrap.
-      function fitTitles() {
-        document.querySelectorAll(".rd-fit").forEach(function (h) {
-          h.style.fontSize = "";
-          h.style.whiteSpace = "nowrap";
-          var size = parseFloat(getComputedStyle(h).fontSize);
-          while (h.scrollWidth > h.clientWidth && size > 20) {
-            size -= 1;
-            h.style.fontSize = size + "px";
-          }
-          if (h.scrollWidth > h.clientWidth) {
-            h.style.fontSize = "";
-            h.style.whiteSpace = "normal";
-          }
-        });
-      }
-      fitTitles();
-      window.addEventListener("resize", fitTitles);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitles);
       // A fingerprint opens out in full when clicked, and the whole code is copied.
       document.querySelectorAll(".rd-fp").forEach(function (fp) {
         function open() {
