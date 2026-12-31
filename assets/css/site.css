@@ -147,7 +147,7 @@ body {
    pages (David, 2026-12-31, picking the third of three designs). The words are changed with the pencil. */
 .markdown-body .rd-welcome { position: relative; margin: 0; padding: 44px 0; text-align: center; }
 .markdown-body .rd-welcome h1 { margin: 0; padding: 0; border: 0; font-size: 3.4rem; line-height: 1.1; }
-.markdown-body .rd-welcome p { margin: 16px auto 0; color: #C9D2E1; font-size: 1.3rem; line-height: 1.5; }
+.markdown-body .rd-welcome p { margin: 16px auto 0; color: #C9D2E1; font-family: var(--rd-font); font-size: 1.3rem; line-height: 1.5; }
 .rd-totals { display: flex; margin-top: 34px; padding: 18px 0; border-block: 1px solid var(--rd-line); font-family: var(--rd-display); font-size: 1.5rem; font-weight: 500; line-height: 1.15; color: var(--rd-cyan); }
 .rd-totals span { flex: 1; }
 .rd-totals span + span { border-left: 1px solid var(--rd-line); }
