@@ -235,10 +235,10 @@ a.rd-pencil svg { width: 20px; height: 20px; }
 /* A Method page is a reference page: one part at a time, picked from a row of tabs, and each part set
    out in its own way (David, 2026-12-31: "a unique format for each section"). Its text is set larger
    than the site's own because a computer screen draws the site at four fifths (DA-602). */
-.rd-part { --part: #FF8C42; }
+.rd-part { --part: #FFF04D; }
 .rd-part-steps { --part: #FF3DA6; }
 .rd-part-checks { --part: #3DDC84; }
-.rd-part-limits { --part: #FFC24B; }
+.rd-part-limits { --part: #FF5147; }
 .rd-part-judgement-calls { --part: #B98CF5; }
 .rd-part { margin-top: 44px; }
 .rd-part[hidden] { display: none; }
@@ -263,8 +263,9 @@ a.rd-pencil svg { width: 20px; height: 20px; }
 
 /* Definitions: a set of flashcards. Each term is a card, its name on the left of a divider and its
    meaning on the right; on a phone the meaning sits under the divider. */
-.markdown-body .rd-part-definitions .rd-item { display: grid; grid-template-columns: 210px minmax(0, 1fr); align-items: center; padding: 18px 22px; border: 1px solid var(--rd-line); border-radius: 12px; background: #0A1120; }
+.markdown-body .rd-part-definitions .rd-item { display: grid; grid-template-columns: 210px minmax(0, 1fr); align-items: center; padding: 18px 22px; border: 1px solid var(--rd-line); border-radius: 12px; background: var(--rd-well); }
 .markdown-body .rd-part-definitions .rd-item + .rd-item { margin-top: 12px; }
+.markdown-body .rd-part-definitions > h2 + .rd-item { margin-top: 24px; }
 .markdown-body .rd-part-definitions .rd-item h3 { grid-column: 1; margin: 0; padding-right: 20px; color: #FFFFFF; font-size: 1.45rem; line-height: 1.25; }
 .markdown-body .rd-part-definitions .rd-item > :not(h3) { grid-column: 2; margin: 0; padding-left: 24px; border-left: 2px solid var(--part); color: #E3E9F3; }
 .rd-part-definitions { margin-top: 22px; }
