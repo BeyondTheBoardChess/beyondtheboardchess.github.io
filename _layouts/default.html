@@ -313,7 +313,7 @@
         // The page's title says what the open part answers (David, 2026-12-31).
         var title = document.querySelector(".rd-tab-method .rd-hero h1"), always = title && title.textContent;
         function pick(chosen) {
-          if (title) title.textContent = parts[chosen].dataset.title || always;
+          if (title) { title.textContent = parts[chosen].dataset.title || always; fitTitles(); }
           parts.forEach(function (part, at) {
             part.hidden = at !== chosen;
             tabs[at].setAttribute("aria-selected", at === chosen ? "true" : "false");
