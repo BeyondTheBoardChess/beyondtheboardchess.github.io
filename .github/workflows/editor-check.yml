@@ -1,6 +1,6 @@
 # The edit pencil (DA-450) rewrites a whole page on every save, so a page is only safe to edit
-# while the check in _tools/editor-check passes. This runs that check on every push, and on
-# any branch other than main also builds the site so the result can be compared before it lands.
+# while the check in _tools/editor-check passes. This runs that check on every push, and
+# opens every page of the built site on two phones, a tablet and a computer.
 name: editor-check
 on: push
 jobs:
@@ -15,8 +15,9 @@ jobs:
         working-directory: _tools/editor-check
       - run: npm run check
         working-directory: _tools/editor-check
+  # Builds the site and opens every page on two phones, a tablet and a computer, on every push. The
+  # built site is kept so a change on another branch can be looked at before it lands.
   build:
-    if: github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,3 +29,12 @@ jobs:
         with:
           name: site
           path: _site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: _tools/page-check
+      - run: npx playwright install --with-deps chromium-headless-shell
+        working-directory: _tools/page-check
+      - run: node check.mjs "$GITHUB_WORKSPACE/_site"
+        working-directory: _tools/page-check

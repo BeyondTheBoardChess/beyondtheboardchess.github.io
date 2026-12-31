@@ -156,6 +156,13 @@ body {
 .markdown-body a.rd-social { display: inline-flex; width: 18px; height: 18px; color: var(--rd-brand); transition: transform .15s, opacity .15s; opacity: .9; }
 .markdown-body a.rd-social:hover { transform: translateY(-2px); opacity: 1; }
 .rd-social svg { width: 100%; height: 100%; fill: currentColor; }
+/* On a phone each logo keeps its look and takes a fingertip's room around it. */
+@media (max-width: 700px) {
+  .rd-brand { gap: 0; }
+  .rd-top .rd-brand a.rd-name { padding: 4px 0; }
+  .rd-links { gap: 0; margin-left: -8px; }
+  .markdown-body a.rd-social { box-sizing: content-box; padding: 8px; }
+}
 
 
 

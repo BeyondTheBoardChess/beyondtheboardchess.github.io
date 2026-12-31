@@ -1,0 +1,12 @@
+{
+  "name": "page-check",
+  "private": true,
+  "type": "module",
+  "description": "Opens every page of the built site on two phones, a tablet and a computer and fails on anything a visitor would see broken.",
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.65.1"
+  }
+}
