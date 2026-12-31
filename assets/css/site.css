@@ -173,6 +173,9 @@ body {
 .rd-totals span { flex: 1; }
 .rd-totals span + span { border-left: 1px solid var(--rd-line); }
 .rd-totals b { font-weight: 700; color: var(--rd-ink); }
+/* While it counts, the finished number holds its space unseen and the count is drawn over it. */
+.rd-totals b:not([data-count=""]) { position: relative; visibility: hidden; }
+.rd-totals b:not([data-count=""])::after { content: attr(data-count); position: absolute; right: 0; visibility: visible; white-space: pre; font-variant-numeric: tabular-nums; }
 
 /* The studies are cards in a grid, three to a row on a computer and one on a phone, so a study is
    found by its picture and its question at a glance (ENG-243). It replaces the one wide tile a study

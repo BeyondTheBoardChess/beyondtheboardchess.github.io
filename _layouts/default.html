@@ -135,7 +135,35 @@
 {%- assign billions = tenths | divided_by: 10 -%}{%- assign tenth = tenths | modulo: 10 -%}
 {%- assign years = figures.months | plus: 0 | divided_by: 12 %}
           <div class="rd-hero rd-welcome">{{ sections[0] }}
-            <div class="rd-totals"><span><b>{{ billions }}{% if tenth != 0 %}.{{ tenth }}{% endif %} billion</b> {{ site.data.words.home_games | escape }}</span><span><b>{{ years }}+</b> {{ site.data.words.home_years | escape }}</span></div>
+            <div class="rd-totals"><span><b data-count="">{{ billions }}{% if tenth != 0 %}.{{ tenth }}{% endif %} billion</b> {{ site.data.words.home_games | escape }}</span><span><b data-count="">{{ years }}+</b> {{ site.data.words.home_years | escape }}</span></div>
+            <script>
+              // The two numbers count up together as the page opens, as the three on a question's charts do,
+              // each with the decimals it ends on. The page's own text is the finished numbers throughout:
+              // the count is only drawn over them. A computer set to reduce motion gets them at once.
+              (function () {
+                var row = document.querySelector(".rd-totals");
+                if (!row.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                var COUNT_MS = 1400, began;
+                var numbers = Array.prototype.map.call(row.querySelectorAll("[data-count]"), function (b) {
+                  b.parentNode.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 600, easing: "cubic-bezier(.16, 1, .3, 1)" });
+                  return { b: b, text: b.textContent };
+                });
+                function draw(progress) {
+                  var share = 1 - Math.pow(1 - progress, 2);
+                  numbers.forEach(function (n) {
+                    n.b.dataset.count = progress >= 1 ? "" : n.text.replace(/\d+(?:\.(\d+))?/, function (said, decimals) {
+                      return (Number(said) * share).toFixed(decimals ? decimals.length : 0);
+                    });
+                  });
+                }
+                draw(0);
+                requestAnimationFrame(function step(now) {
+                  if (began === undefined) began = now;
+                  draw(Math.min((now - began) / COUNT_MS, 1));
+                  if (now - began < COUNT_MS) requestAnimationFrame(step);
+                });
+              })();
+            </script>
           </div>
 {%- else %}
           <div class="rd-hero">{{ opening[0] }}</p></div>
