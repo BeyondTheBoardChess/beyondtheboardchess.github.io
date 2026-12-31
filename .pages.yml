@@ -17,7 +17,7 @@ settings:
       rename: Edited verbiage on site
 content:
   - name: readme-md
-    label: Studies page
+    label: What the Data Says page
     type: file
     path: README.md
     format: yaml-frontmatter
@@ -87,7 +87,7 @@ content:
     path: _data/words.yml
     format: yaml
     fields:
-      - { name: studies, label: "Menu: link to the Studies page", type: string }
+      - { name: studies, label: "Menu: link to the front page", type: string }
       - { name: findings_tab, label: "Study page: Findings tab", type: string }
       - { name: method_tab, label: "Study page: Method tab", type: string }
       - { name: menu, label: "Menu button, while the menu is open", type: string }
@@ -96,21 +96,21 @@ content:
       - { name: expand_all, label: "Method page: button above the parts that opens them all", type: string }
       - { name: collapse_all, label: "Method page: the same button once every part is open", type: string }
       - { name: sections_heading, label: "Method page: small heading over the list of parts to jump to", type: string }
-      - { name: widen_studies, label: "Menu: hint on the arrow beside Studies that widens the menu to each study's full question", type: string }
+      - { name: widen_studies, label: "Menu: hint on the arrow beside What the Data Says that widens the menu to each study's full question", type: string }
       - { name: narrow_studies, label: "Menu: hint on the same arrow once the menu is wide", type: string }
-      - { name: no_studies_title, label: "Studies page with no studies: heading", type: string }
-      - { name: no_studies_text, label: "Studies page with no studies: sentence", type: text }
+      - { name: no_studies_title, label: "What the Data Says page with no studies: heading", type: string }
+      - { name: no_studies_text, label: "What the Data Says page with no studies: sentence", type: text }
       - { name: months_heading, label: "The Lichess Data page: heading over the month table", type: string }
       - { name: months_summary_bold, label: "The Lichess Data page: month table, bold words ({months} is filled in with the number of months)", type: string }
       - { name: months_summary_rest, label: "The Lichess Data page: month table, words after the bold", type: string }
       - { name: months_download, label: "The Lichess Data page: button that downloads the month table", type: string }
       - { name: months_no_fingerprint, label: "The Lichess Data page: month table, in place of a fingerprint nobody recorded", type: string }
-      - { name: all_studies, label: "Findings tab: link back to the Studies page, across from the Findings and Method buttons", type: string }
-      - { name: see_the_charts, label: "Studies page: a study's button to its charts", type: string }
-      - { name: watch_on_youtube, label: "Studies page: a study's button to its video", type: string }
-      - { name: opens_in_a_new_tab, label: "Studies page: what a screen reader adds to the video's button", type: string }
+      - { name: all_studies, label: "Findings tab: link back to the front page, across from the Findings and Method buttons", type: string }
+      - { name: see_the_charts, label: "What the Data Says page: a study's button to its charts", type: string }
+      - { name: watch_on_youtube, label: "What the Data Says page: a study's button to its video", type: string }
+      - { name: opens_in_a_new_tab, label: "What the Data Says page: what a screen reader adds to the video's button", type: string }
       - { name: pencil, label: "The pencil's hint (only you see it)", type: string }
-      - { name: under_construction, label: "Studies page: note on a study that isn't finished", type: string }
+      - { name: under_construction, label: "What the Data Says page: note on a study that isn't finished", type: string }
   - name: study-titles
     label: Study titles and The Lichess Data
     type: file
@@ -118,7 +118,7 @@ content:
     format: yaml
     fields:
       - name: studies
-        label: Studies
+        label: What the Data Says
         type: object
         list: true
         fields:

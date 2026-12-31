@@ -1,10 +1,10 @@
 # The front page's links (each shown as its platform's logo), every study newest first, and The Lichess Data.
 #
 # A study is named for the question it answers. Its Findings page and Method page each carry
-# `study: <key>` and `tab: findings` or `tab: method` in their front matter. The Studies page
+# `study: <key>` and `tab: findings` or `tab: method` in their front matter. The front page
 # shows each as a card, in the order they sit here.
 #
-# A study's `picture` shows across the top of its card on the Studies page, at 16:9. It is the
+# A study's `picture` shows across the top of its card on the front page, at 16:9. It is the
 # video's thumbnail, the same image file. A study with no video and no thumbnail has a drawing that
 # asks its question without a number (DA-469). `picture_alt` says in words what the picture shows.
 #

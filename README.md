@@ -2,7 +2,7 @@
 layout: default
 permalink: /
 ---
-# Studies
+# What the Data Says
 
 I do data analysis on chess because I find it interesting.
 
