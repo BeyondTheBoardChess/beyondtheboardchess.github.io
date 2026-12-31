@@ -44,19 +44,19 @@ A player's average Lichess rating across their games. The Chess.com ratings are 
 
 ## Steps
 
-### 1. I got every game
+### 1. I collected every rated game
 
 I used every rated game Lichess published from January 2013 to August 2026, which is about 8.1 billion games.
 
-### 2. I left some games out
+### 2. I filtered the games
 
 I left out correspondence games, games with no result or rating, and players with fewer than 10 games. I also left tournament games out, except on the charts about waiting between games and whether a streak continues.
 
-### 3. I found every streak
+### 3. I identified every streak
 
 I put each player's games in the order they played them, then found every winning and losing streak and the game right after it.
 
-### 4. I checked how well they played
+### 4. I measured move accuracy
 
 Checking every game would take years, so Stockfish graded about 2.76 million games picked at random.
 
