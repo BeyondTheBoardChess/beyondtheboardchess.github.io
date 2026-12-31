@@ -17,7 +17,7 @@ settings:
       rename: Edited verbiage on site
 content:
   - name: readme-md
-    label: What the Data Says page
+    label: Chess According to the Data page
     type: file
     path: README.md
     format: yaml-frontmatter
@@ -96,10 +96,10 @@ content:
       - { name: method_title_checks, label: "Method page: heading of the Checks section", type: string }
       - { name: method_title_limits, label: "Method page: heading of the Limits section", type: string }
       - { name: sections_heading, label: "Sources page: small heading over the list of parts to jump to", type: string }
-      - { name: widen_studies, label: "Menu: hint on the arrow beside What the Data Says that widens the menu to each study's full question", type: string }
+      - { name: widen_studies, label: "Menu: hint on the arrow beside Chess According to the Data that widens the menu to each study's full question", type: string }
       - { name: narrow_studies, label: "Menu: hint on the same arrow once the menu is wide", type: string }
-      - { name: no_studies_title, label: "What the Data Says page with no studies: heading", type: string }
-      - { name: no_studies_text, label: "What the Data Says page with no studies: sentence", type: text }
+      - { name: no_studies_title, label: "Chess According to the Data page with no studies: heading", type: string }
+      - { name: no_studies_text, label: "Chess According to the Data page with no studies: sentence", type: text }
       - { name: months_heading, label: "Sources page: heading over the month table", type: string }
       - { name: months_summary_bold, label: "Sources page: month table, bold words ({months} is filled in with the number of months)", type: string }
       - { name: months_summary_rest, label: "Sources page: month table, words after the bold", type: string }
@@ -112,13 +112,13 @@ content:
       - { name: sources_tab_limits, label: "Sources page: tab 4", type: string }
       - { name: sources_tab_verify, label: "Sources page: tab 5", type: string }
       - { name: sources_tab_months, label: "Sources page: tab 6", type: string }
-      - { name: see_the_charts, label: "What the Data Says page: a study's button to its charts", type: string }
-      - { name: watch_on_youtube, label: "What the Data Says page: a study's button to its video", type: string }
-      - { name: opens_in_a_new_tab, label: "What the Data Says page: what a screen reader adds to the video's button", type: string }
-      - { name: home_games, label: "What the Data Says page: the word after the number of games (the number fills itself in)", type: string }
-      - { name: home_years, label: "What the Data Says page: the word after the number of years (the number fills itself in)", type: string }
+      - { name: see_the_charts, label: "Chess According to the Data page: a study's button to its charts", type: string }
+      - { name: watch_on_youtube, label: "Chess According to the Data page: a study's button to its video", type: string }
+      - { name: opens_in_a_new_tab, label: "Chess According to the Data page: what a screen reader adds to the video's button", type: string }
+      - { name: home_games, label: "Chess According to the Data page: the word after the number of games (the number fills itself in)", type: string }
+      - { name: home_years, label: "Chess According to the Data page: the word after the number of years (the number fills itself in)", type: string }
       - { name: pencil, label: "The pencil's hint (only you see it)", type: string }
-      - { name: under_construction, label: "What the Data Says page: note on a study that isn't finished", type: string }
+      - { name: under_construction, label: "Chess According to the Data page: note on a study that isn't finished", type: string }
   - name: study-titles
     label: Study titles and Sources
     type: file
@@ -126,7 +126,7 @@ content:
     format: yaml
     fields:
       - name: studies
-        label: What the Data Says
+        label: Chess According to the Data
         type: object
         list: true
         fields:
