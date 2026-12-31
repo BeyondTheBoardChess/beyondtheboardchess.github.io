@@ -70,30 +70,30 @@ I put each player's games from each day in a random order 20 times. The real gam
 
 ## Limits
 
-### It can't see how a player feels
+### It can't see feelings
 
-Tilt and Hot Streak are names for a change in the numbers. They don't prove anyone was frustrated or confident.
+Tilt and Hot Streak only describe a change in the numbers. They don't mean a player felt frustrated or confident.
 
-### Part of a lower win rate is the opponent
+### Opponents change too
 
 After a losing streak, the next opponent tends to be stronger compared with the player. That makes the next game harder to win.
 
-### Losses are less accurate than wins from the start
+### Wins are more accurate than losses
 
-The 1st game of a winning streak was already more accurate (78.1%) than the 1st game of a losing streak (69.2%). The gap between those two lines doesn't show what a streak does.
+Even in the 1st game of a streak, wins were 78.1% accurate and losses were 69.2% accurate. The streak didn't cause that gap.
 
-### Some players reach long streaks more often
+### Some players have more long streaks
 
-Players who win or lose most of their games reach long streaks more often, so the win rate after a long streak doesn't show what the streak did.
+Players who win most of their games have more long winning streaks, and players who lose most have more long losing streaks. That affects the win rate after a long streak.
 
-### Players choose how long to wait
+### Players pick their own breaks
 
-Players chose their own wait, so each group can be different players. The chart doesn't show that a longer break makes a player win more.
+A player who waits an hour can be a different kind of player from one who plays right away. The chart doesn't show that waiting helps.
 
 ### It's only Lichess
 
-Nothing here was measured on Chess.com.
+I didn't measure any Chess.com games.
 
 ### It's about groups of players
 
-The charts can't say what a streak will do to any one player.
+The charts can't predict what one player will do next.

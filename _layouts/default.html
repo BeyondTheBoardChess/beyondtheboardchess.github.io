@@ -143,8 +143,15 @@
 {%- if page.tab == "method" and items.size > 1 %}
 {%- assign part_id = items[0] | split: '"' -%}{%- assign part_id = part_id[1] -%}
 {%- capture part_icon -%}>{% include method-icon.html part=part_id %}{%- endcapture -%}
+{%- case part_id -%}
+{%- when "definitions" -%}{%- assign part_title = site.data.words.method_title_definitions -%}
+{%- when "steps" -%}{%- assign part_title = site.data.words.method_title_steps -%}
+{%- when "checks" -%}{%- assign part_title = site.data.words.method_title_checks -%}
+{%- when "limits" -%}{%- assign part_title = site.data.words.method_title_limits -%}
+{%- else -%}{%- assign part_title = site.data.words.method_title -%}
+{%- endcase -%}
 {%- assign part_head = items[0] | split: '</h2>' %}
-          <section class="rd-part rd-part-{{ part_id }}"><h2 {{ part_head[0] | replace_first: '>', part_icon }}</h2>{{ part_head[1] }}
+          <section class="rd-part rd-part-{{ part_id }}" data-title="{{ part_title | escape }}"><h2 {{ part_head[0] | replace_first: '>', part_icon }}</h2>{{ part_head[1] }}
 {%- for item in items offset: 1 %}
 {%- capture step_said -%}>{{ forloop.index }}. {%- endcapture -%}
 {%- assign item_said = item -%}{%- if part_id == "steps" -%}{%- assign item_said = item | replace_first: step_said, ">" -%}{%- endif %}
@@ -303,7 +310,10 @@
           row.appendChild(tab);
           return tab;
         });
+        // The page's title says what the open part answers (David, 2026-12-31).
+        var title = document.querySelector(".rd-tab-method .rd-hero h1"), always = title && title.textContent;
         function pick(chosen) {
+          if (title) title.textContent = parts[chosen].dataset.title || always;
           parts.forEach(function (part, at) {
             part.hidden = at !== chosen;
             tabs[at].setAttribute("aria-selected", at === chosen ? "true" : "false");

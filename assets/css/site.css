@@ -277,7 +277,7 @@ a.rd-pencil svg { width: 20px; height: 20px; }
 
 /* Definitions: a glossary. Each term sits on its own row, its meaning across from it, with a line
    between the rows. */
-.markdown-body .rd-part-definitions .rd-item { display: grid; grid-template-columns: 270px minmax(0, 1fr); align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--rd-line); }
+.markdown-body .rd-part-definitions .rd-item { display: grid; grid-template-columns: 270px minmax(0, 1fr); align-items: center; padding: 22px 0; border-bottom: 1px solid var(--rd-line); }
 .markdown-body .rd-part-definitions .rd-item:last-child { border-bottom: 0; }
 .markdown-body .rd-part-definitions .rd-item + .rd-item { margin-top: 0; }
 .markdown-body .rd-part-definitions .rd-item h3 { grid-column: 1; margin: 0; padding-right: 24px; color: var(--part); font-size: 1.45rem; line-height: 1.25; }
