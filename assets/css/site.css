@@ -143,16 +143,16 @@ body {
 
 
 
-/* The welcome under Studies reads as the heading's quiet subtext (DA-497, after DA-494 to
-   DA-496): every line the same size and colour and the full width of the column, close
-   under the heading. The logo-blue line under it (DA-498, DA-499) was taken off in DA-600: it
-   did not fit the rest of the site.
-   Only the look is set here; the words stay Rainy's, from the pencil. */
-.markdown-body .rd-welcome { position: relative; margin-bottom: 0; padding-bottom: 30px; }
-.markdown-body .rd-welcome h1 { margin-bottom: 10px; }
-.markdown-body .rd-welcome p { margin-bottom: 10px; color: var(--rd-ink-muted); font-size: 1.2rem; line-height: 1.6; }
-.markdown-body .rd-welcome p:last-child { margin-bottom: 0; }
-.markdown-body .rd-welcome + .rd-studies { margin-top: 24px; }
+/* The front page opens on its title, one sentence and two numbers, all centered like the question
+   pages (David, 2026-12-31, picking the third of three designs). The words are changed with the pencil. */
+.markdown-body .rd-welcome { position: relative; margin: 0; padding: 44px 0; text-align: center; }
+.markdown-body .rd-welcome h1 { margin: 0; padding: 0; border: 0; font-size: 3.4rem; line-height: 1.1; }
+.markdown-body .rd-welcome p { margin: 16px auto 0; color: #C9D2E1; font-size: 1.3rem; line-height: 1.5; }
+.rd-totals { display: flex; margin-top: 34px; padding: 18px 0; border-block: 1px solid var(--rd-line); font-family: var(--rd-display); font-size: 1.5rem; font-weight: 500; line-height: 1.15; color: var(--rd-cyan); }
+.rd-totals span { flex: 1; }
+.rd-totals span + span { border-left: 1px solid var(--rd-line); }
+.rd-totals b { font-weight: 700; color: var(--rd-ink); }
+.markdown-body .rd-welcome + .rd-studies { margin-top: 0; }
 
 /* The studies are cards in a grid, three to a row on a computer and one on a phone, so a study is
    found by its picture and its question at a glance (ENG-243). It replaces the one wide tile a study
@@ -375,7 +375,11 @@ a.rd-pencil svg { width: 20px; height: 20px; }
 @media (max-width: 700px) {
   .rd-mini span { display: none; }
   .rd-bar { gap: 12px; margin-bottom: 28px; }
-  .markdown-body .rd-welcome p { font-size: 1.06rem; }
+  .markdown-body .rd-welcome { padding: 24px 0 30px; }
+  .markdown-body .rd-welcome h1 { font-size: 2.3rem; }
+  .markdown-body .rd-welcome p { font-size: 1.1rem; }
+  .rd-totals { flex-direction: column; gap: 6px; margin-top: 22px; padding: 14px 0; font-size: 1.2rem; }
+  .rd-totals span + span { border-left: 0; }
   .rd-tabs { gap: 16px; }
   .markdown-body a.rd-tab { font-size: .86rem; }
   .rd-tab svg { display: none; }

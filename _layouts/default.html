@@ -130,7 +130,17 @@
           <section class="rd-card">{{ sections[0] }}</section>
 {%- endif -%}
 {%- elsif on_front %}
-          <div class="rd-hero rd-welcome">{{ sections[0] }}</div>
+{%- comment -%}
+  The two numbers are worked out from the same figures the Sources page shows, so neither is typed
+  and both move when a month of games is added.
+{%- endcomment -%}
+{%- assign figures = site.data.checks.figures -%}
+{%- assign tenths = figures.games | remove: "," | plus: 0 | divided_by: 100000000 -%}
+{%- assign billions = tenths | divided_by: 10 -%}{%- assign tenth = tenths | modulo: 10 -%}
+{%- assign years = figures.months | plus: 0 | divided_by: 12 %}
+          <div class="rd-hero rd-welcome">{{ sections[0] }}
+            <div class="rd-totals"><span><b>{{ billions }}{% if tenth != 0 %}.{{ tenth }}{% endif %} billion</b> {{ site.data.words.home_games | escape }}</span><span><b>{{ years }}+</b> {{ site.data.words.home_years | escape }}</span></div>
+          </div>
 {%- else %}
           <div class="rd-hero">{{ opening[0] }}</p></div>
 {%- if rest_text != "" %}

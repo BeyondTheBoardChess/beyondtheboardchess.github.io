@@ -115,6 +115,8 @@ content:
       - { name: see_the_charts, label: "What the Data Says page: a study's button to its charts", type: string }
       - { name: watch_on_youtube, label: "What the Data Says page: a study's button to its video", type: string }
       - { name: opens_in_a_new_tab, label: "What the Data Says page: what a screen reader adds to the video's button", type: string }
+      - { name: home_games, label: "What the Data Says page: the word after the number of games (the number fills itself in)", type: string }
+      - { name: home_years, label: "What the Data Says page: the word after the number of years (the number fills itself in)", type: string }
       - { name: pencil, label: "The pencil's hint (only you see it)", type: string }
       - { name: under_construction, label: "What the Data Says page: note on a study that isn't finished", type: string }
   - name: study-titles
