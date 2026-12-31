@@ -1,7 +1,8 @@
 // Every page of the built site, on two phones, a tablet and a computer, with every tab and every
 // chart opened. It fails on anything a visitor would see broken:
 //   - the page scrolls sideways, or words are cut off or run past the edge of the screen
-//   - words too small to read, or a button too small to tap, on a phone
+//   - words too small to read, or a button too small to tap, on a phone, the words inside a chart too,
+//     with each of its filters picked
 //   - a title that has left the style every page shares, or a page narrower than the front page
 //   - an error on the page, or a file it could not load
 // The pages are found in the build, so a new one is checked without being added anywhere.
@@ -100,6 +101,25 @@ function broken({ phone, smallestWords, smallestTap }) {
   return [...found];
 }
 
+/** Runs in the page, on every chart drawn: its words smaller than a phone's reader can read, at the size they are shown. */
+function smallInCharts(drawings, smallest) {
+  return drawings.flatMap((drawing) => {
+    const shown = drawing.getBoundingClientRect().width / drawing.viewBox.baseVal.width;
+    const small = [...drawing.querySelectorAll("text")].map((words) => [parseFloat(getComputedStyle(words).fontSize) * shown, words.textContent]).filter(([size, words]) => words.trim() && size < smallest - 0.05);
+    if (!small.length) return [];
+    const [size, words] = small.sort(([one], [other]) => one - other)[0];
+    const chart = drawing.closest(".fp-chart")?.querySelector("h2")?.textContent ?? "a chart";
+    return [`${small.length} words too small to read in the chart "${chart}", the smallest ${size.toFixed(1)}px: "${words}"`];
+  });
+}
+
+/** Runs in the page: picks the filter at one place in every chart's row of them, and says whether any chart has one there. */
+function pick(charts, [row, at]) {
+  const buttons = charts.map((chart) => chart.querySelectorAll(row)[at]).filter(Boolean);
+  for (const button of buttons) button.click();
+  return buttons.length > 0;
+}
+
 /** Runs in the page: the title's look, and how wide the page's own content is. */
 function top() {
   const title = document.querySelector("h1");
@@ -119,7 +139,6 @@ function top() {
 
 const browser = await chromium.launch();
 const faults = [];
-const labels = new Map();
 let views = 0;
 await Promise.all(SCREENS.map(async (screen) => {
   const context = await browser.newContext({ viewport: { width: screen.width, height: screen.height }, reducedMotion: "reduce" });
@@ -154,8 +173,19 @@ await Promise.all(SCREENS.map(async (screen) => {
       await charts.locator(".fp-expand").click();
       await charts.locator(".fp-plot").first().waitFor();
       await look(", with every chart open");
-      // The words inside a chart shrink with it, so on a phone they are said here and fail nothing yet.
-      if (screen.phone) labels.set(screen.width, await charts.locator(".fp-plot svg").first().evaluate((chart) => Math.min(...[...chart.querySelectorAll("text")].map((words) => (parseFloat(getComputedStyle(words).fontSize) * chart.getBoundingClientRect().width) / chart.viewBox.baseVal.width))));
+      if (screen.phone) {
+        const readable = async (where) => {
+          for (const what of await charts.locator(".fp-plot svg").evaluateAll(smallInCharts, SMALLEST_WORDS)) note(where, what);
+        };
+        await readable(", with every chart open");
+        for (const row of [".fp-speeds button", ".fp-ratings button", ".fp-endings button"]) {
+          for (let at = 0; await charts.locator(".fp-chart").evaluateAll(pick, [row, at]); at += 1) {
+            const where = `, with filter ${at + 1} of ${row.slice(4, -7)} picked`;
+            await look(where);
+            await readable(where);
+          }
+        }
+      }
     }
     await page.close();
   }
@@ -165,9 +195,8 @@ await Promise.all(SCREENS.map(async (screen) => {
 await browser.close();
 server.close();
 
-for (const [width, px] of labels) console.log(`Known, and not failed: the smallest words inside a chart are ${px.toFixed(1)}px on a phone ${width} wide.`);
 if (faults.length) {
   console.error(`${faults.length} thing(s) a visitor would see broken:\n\n${[...new Set(faults)].sort().join("\n")}`);
   process.exit(1);
 }
-console.log(`Every page is fine on two phones, a tablet and a computer: ${pages.length} pages, ${views} views, with every tab and chart opened.`);
+console.log(`Every page is fine on two phones, a tablet and a computer: ${pages.length} pages, ${views} views, with every tab and chart opened, and every chart's filters picked on the phones.`);
