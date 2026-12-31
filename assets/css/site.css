@@ -275,12 +275,13 @@ a.rd-pencil svg { width: 20px; height: 20px; }
 .markdown-body .rd-item > :last-child { margin-bottom: 0; }
 .rd-item-mark { position: absolute; left: 0; display: grid; place-items: center; border-radius: 50%; }
 
-/* Definitions: a dictionary. The term stands in its own shaded column, its meaning beside it. */
-.rd-part-definitions { overflow: hidden; border: 1px solid var(--rd-line); border-radius: 14px; background: linear-gradient(90deg, var(--rd-surface) 0 250px, transparent 250px); }
-.markdown-body .rd-part-definitions .rd-item { display: grid; grid-template-columns: 250px minmax(0, 1fr); align-items: baseline; }
-.markdown-body .rd-part-definitions .rd-item + .rd-item { margin-top: 0; border-top: 1px solid var(--rd-line); }
-.markdown-body .rd-part-definitions .rd-item h3 { grid-column: 1; margin: 0; padding: 20px 20px 20px 24px; font-size: 1.25rem; }
-.markdown-body .rd-part-definitions .rd-item > :not(h3) { grid-column: 2; margin: 0; padding: 20px 28px; }
+/* Definitions: a glossary. The terms line up against one coloured line, each meaning across from it. */
+.rd-part-definitions { position: relative; padding: 6px 0; }
+.rd-part-definitions::before { content: ""; position: absolute; left: 270px; top: 0; bottom: 0; width: 2px; border-radius: 2px; background: linear-gradient(180deg, #FF8C42, #FF3DA6); }
+.markdown-body .rd-part-definitions .rd-item { display: grid; grid-template-columns: 270px minmax(0, 1fr); align-items: baseline; }
+.markdown-body .rd-part-definitions .rd-item + .rd-item { margin-top: 34px; }
+.markdown-body .rd-part-definitions .rd-item h3 { grid-column: 1; margin: 0; padding-right: 30px; color: var(--part); font-size: 1.55rem; line-height: 1.25; text-align: right; }
+.markdown-body .rd-part-definitions .rd-item > :not(h3) { grid-column: 2; margin: 0; padding-left: 32px; color: #E3E9F3; }
 
 /* Steps: a numbered path, joined by a line because each follows the last. */
 .markdown-body .rd-part-steps .rd-item { padding-left: 62px; }
@@ -293,19 +294,26 @@ a.rd-pencil svg { width: 20px; height: 20px; }
 .rd-part-checks .rd-item-mark { top: 25px; width: 32px; height: 32px; background: var(--part); color: #070C16; }
 .rd-part-checks .rd-item-mark svg { width: 19px; height: 19px; }
 
-/* Limits: notes to read before quoting a chart, each with a gold edge. */
-.markdown-body .rd-part-limits .rd-item { padding: 18px 26px 20px; border-left: 3px solid var(--part); border-radius: 0 12px 12px 0; background: color-mix(in srgb, var(--part) 6%, transparent); }
-.markdown-body .rd-part-limits .rd-item + .rd-item { margin-top: 16px; }
-.markdown-body .rd-part-limits .rd-item h3 { margin-bottom: 5px; font-size: 1.3rem; }
+/* Limits: two open columns, each limit under its own line with a no-entry sign by its name. */
+.rd-part-limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 48px; }
+.rd-part-limits > h2 { grid-column: 1 / -1; }
+.markdown-body .rd-part-limits .rd-item { padding-top: 20px; border-top: 1px solid var(--rd-line); }
+.markdown-body .rd-part-limits .rd-item + .rd-item { margin-top: 0; }
+.markdown-body .rd-part-limits .rd-item:last-child:nth-child(even) { grid-column: 1 / -1; }
+.markdown-body .rd-part-limits .rd-item h3 { padding-left: 36px; font-size: 1.3rem; }
+.markdown-body .rd-part-limits .rd-item p { font-size: 1.18rem; }
+.rd-part-limits .rd-item-mark { top: 21px; color: var(--part); }
+.rd-part-limits .rd-item-mark svg { width: 24px; height: 24px; }
 
-.markdown-body .rd-get { margin-top: 56px; text-align: center; }
+/* The download belongs to every part, so it sits above the tabs: one quiet line and its button. */
+.markdown-body .rd-get { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; margin-top: 22px; }
 .markdown-body .rd-get h2 { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.markdown-body .rd-get p { margin: 0 0 12px; color: var(--rd-ink-muted); font-size: 1.1rem; }
+.markdown-body .rd-get p { margin: 0; color: var(--rd-ink-muted); font-size: 1.1rem; }
+.markdown-body .rd-get a.rd-btn[download] { margin: 0; }
 @media (max-width: 1000px) {
   .rd-pick button { font-size: 1rem; }
-  .markdown-body .rd-item h3, .markdown-body .rd-part-limits .rd-item h3 { font-size: 1.2rem; }
-  .markdown-body .rd-part-definitions .rd-item h3 { font-size: 1.1rem; }
-  .markdown-body .rd-item p, .markdown-body .rd-item li { font-size: 1.06rem; }
+  .markdown-body .rd-item h3, .markdown-body .rd-part-limits .rd-item h3, .markdown-body .rd-part-definitions .rd-item h3 { font-size: 1.2rem; }
+  .markdown-body .rd-item p, .markdown-body .rd-item li, .markdown-body .rd-part-limits .rd-item p { font-size: 1.06rem; }
   .markdown-body .rd-get p { font-size: 1rem; }
 }
 @media (max-width: 700px) {
@@ -313,18 +321,20 @@ a.rd-pencil svg { width: 20px; height: 20px; }
   .rd-pick button { padding: 12px 2px; font-size: .95rem; }
   .rd-pick .rd-part-icon { display: none; }
   .rd-part { margin-top: 30px; }
-  .rd-part-definitions { background: none; }
-  .markdown-body .rd-part-definitions .rd-item { grid-template-columns: minmax(0, 1fr); }
-  .markdown-body .rd-part-definitions .rd-item h3 { padding: 11px 16px; background: var(--rd-surface); }
-  .markdown-body .rd-part-definitions .rd-item > :not(h3) { grid-column: 1; padding: 11px 16px 15px; }
+  .rd-part-definitions::before { left: 0; }
+  .markdown-body .rd-part-definitions .rd-item { grid-template-columns: minmax(0, 1fr); padding-left: 20px; }
+  .markdown-body .rd-part-definitions .rd-item + .rd-item { margin-top: 26px; }
+  .markdown-body .rd-part-definitions .rd-item h3 { padding: 0; text-align: left; }
+  .markdown-body .rd-part-definitions .rd-item > :not(h3) { grid-column: 1; margin-top: 4px; padding: 0; }
   .markdown-body .rd-part-steps .rd-item { padding-left: 50px; }
   .rd-part-steps .rd-item-mark { width: 34px; height: 34px; }
   .rd-part-steps .rd-item:not(:last-child)::after { left: 17px; top: 40px; }
   .markdown-body .rd-part-checks .rd-item { padding: 18px 0 18px 42px; }
   .rd-part-checks .rd-item-mark { top: 19px; width: 26px; height: 26px; }
-  .markdown-body .rd-part-limits .rd-item { padding: 14px 16px 16px; }
+  .rd-part-limits { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
 @media print { .rd-pick { display: none; } .rd-part[hidden] { display: block; } }
+.rd-part-limits[hidden] { display: none; }
 
 /* A Method page's opening lines sit under the title as quiet subtext, the same grey and size as
    the Studies welcome (DA-507). */
