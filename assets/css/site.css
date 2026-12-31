@@ -309,9 +309,9 @@ a.rd-pencil svg { width: 20px; height: 20px; }
 .rd-part-limits .rd-item-mark { top: 21px; color: var(--part); }
 .rd-part-limits .rd-item-mark svg { width: 24px; height: 24px; }
 
-/* The spreadsheet is a link in the page's one opening line, not a button: Excel's own mark in front
+/* The spreadsheet is a link alone under the title, not a button: Excel's own mark in front
    says what it is, and an arrow after it says it downloads (David, 2026-12-31). */
-.markdown-body a.rd-file { margin-left: 14px; padding-left: 14px; border-left: 1px solid var(--rd-line); color: #5FD69A; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.markdown-body a.rd-file { color: #5FD69A; font-weight: 600; text-decoration: none; white-space: nowrap; }
 .markdown-body a.rd-file::before { content: ""; display: inline-block; width: 1.15em; height: 1.15em; margin-right: .4em; vertical-align: -.22em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='7' y='2.5' width='15' height='19' rx='2' fill='%2321A366'/%3E%3Cpath d='M14.5 2.5H20a2 2 0 0 1 2 2V8h-7.5z' fill='%2333C481'/%3E%3Cpath d='M7 15.5h15V19.5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z' fill='%23185C37'/%3E%3Cpath d='M14.5 8H22v7.5h-7.5z' fill='%23107C41'/%3E%3Crect x='2' y='6.5' width='11' height='11' rx='1.6' fill='%23107C41'/%3E%3Cpath d='m4.9 9.2 1.7 2.8-1.8 2.8h1.5l1.1-1.9 1.1 1.9h1.5L8.2 12l1.7-2.8H8.5l-1 1.8-1-1.8z' fill='%23FFFFFF'/%3E%3C/svg%3E") center / contain no-repeat; }
 .markdown-body a.rd-file::after { content: "\2193" / ""; margin-left: .35em; }
 .markdown-body a.rd-file:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -322,7 +322,6 @@ a.rd-pencil svg { width: 20px; height: 20px; }
   .markdown-body .rd-item p, .markdown-body .rd-item li, .markdown-body .rd-part-limits .rd-item p { font-size: 1.06rem; }
 }
 @media (max-width: 700px) {
-  .markdown-body a.rd-file { display: block; width: max-content; margin: 8px auto 0; padding: 0; border: 0; }
   .rd-pick { margin-top: 28px; }
   .rd-pick button { padding: 12px 2px; font-size: .95rem; }
   .rd-pick .rd-part-icon { display: none; }

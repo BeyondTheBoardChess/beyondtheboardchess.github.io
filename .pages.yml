@@ -93,6 +93,7 @@ content:
       - { name: menu, label: "Menu button, while the menu is open", type: string }
       - { name: hide_menu, label: "Menu button hint when the menu is open", type: string }
       - { name: show_menu, label: "Menu button hint when the menu is collapsed (the button is just its icon then)", type: string }
+      - { name: method_title, label: "Method page: its title", type: string }
       - { name: sections_heading, label: "Sources page: small heading over the list of parts to jump to", type: string }
       - { name: widen_studies, label: "Menu: hint on the arrow beside What the Data Says that widens the menu to each study's full question", type: string }
       - { name: narrow_studies, label: "Menu: hint on the same arrow once the menu is wide", type: string }

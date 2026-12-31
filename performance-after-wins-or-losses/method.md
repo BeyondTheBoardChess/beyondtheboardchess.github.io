@@ -4,7 +4,7 @@ title: What Happens to a Player's Performance After Consecutive Wins or Losses?
 study: performance-after-wins-or-losses
 tab: method
 ---
-How I got the numbers on the [Findings tab](/performance-after-wins-or-losses/). [Download the spreadsheet](/performance-after-wins-or-losses/performance-after-wins-or-losses-numbers.csv){: .rd-file download="performance-after-wins-or-losses-numbers.csv"}
+[Download the spreadsheet](/performance-after-wins-or-losses/performance-after-wins-or-losses-numbers.csv){: .rd-file download="performance-after-wins-or-losses-numbers.csv"}
 
 ## Definitions
 
