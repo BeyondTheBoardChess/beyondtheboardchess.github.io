@@ -261,13 +261,12 @@ a.rd-pencil svg { width: 20px; height: 20px; }
 .markdown-body .rd-item > :last-child { margin-bottom: 0; }
 .rd-item-mark { position: absolute; left: 0; display: grid; place-items: center; border-radius: 50%; }
 
-/* Definitions: a glossary. Each term sits on its own row, its meaning across from it, with a line
-   between the rows. */
-.markdown-body .rd-part-definitions .rd-item { display: grid; grid-template-columns: 270px minmax(0, 1fr); align-items: center; padding: 22px 0; border-bottom: 1px solid var(--rd-line); }
-.markdown-body .rd-part-definitions .rd-item:last-child { border-bottom: 0; }
-.markdown-body .rd-part-definitions .rd-item + .rd-item { margin-top: 0; }
-.markdown-body .rd-part-definitions .rd-item h3 { grid-column: 1; margin: 0; padding-right: 24px; color: var(--part); font-size: 1.45rem; line-height: 1.25; }
-.markdown-body .rd-part-definitions .rd-item > :not(h3) { grid-column: 2; margin: 0; color: #E3E9F3; }
+/* Definitions: a set of flashcards. Each term is a card, its name on the left of a divider and its
+   meaning on the right; on a phone the meaning sits under the divider. */
+.markdown-body .rd-part-definitions .rd-item { display: grid; grid-template-columns: 210px minmax(0, 1fr); align-items: center; padding: 18px 22px; border: 1px solid var(--rd-line); border-radius: 12px; background: #0A1120; }
+.markdown-body .rd-part-definitions .rd-item + .rd-item { margin-top: 12px; }
+.markdown-body .rd-part-definitions .rd-item h3 { grid-column: 1; margin: 0; padding-right: 20px; color: #FFFFFF; font-size: 1.45rem; line-height: 1.25; }
+.markdown-body .rd-part-definitions .rd-item > :not(h3) { grid-column: 2; margin: 0; padding-left: 24px; border-left: 2px solid var(--part); color: #E3E9F3; }
 .rd-part-definitions { margin-top: 22px; }
 
 /* The link mark each heading shows on hover takes no room, so the terms end level with each other. */
@@ -312,8 +311,8 @@ a.rd-pencil svg { width: 20px; height: 20px; }
   .rd-pick .rd-part-icon { display: none; }
   .rd-part { margin-top: 30px; }
   .rd-part-definitions { margin-top: 12px; }
-  .markdown-body .rd-part-definitions .rd-item { grid-template-columns: minmax(0, 1fr); padding: 16px 0; }
-  .markdown-body .rd-part-definitions .rd-item > :not(h3) { grid-column: 1; margin-top: 4px; }
+  .markdown-body .rd-part-definitions .rd-item { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; }
+  .markdown-body .rd-part-definitions .rd-item > :not(h3) { grid-column: 1; margin-top: 9px; padding: 9px 0 0; border-left: 0; border-top: 2px solid var(--part); }
   .markdown-body .rd-part-steps .rd-item { padding-left: 50px; }
   .rd-part-steps .rd-item-mark { width: 34px; height: 34px; }
   .rd-part-steps .rd-item:not(:last-child)::after { left: 17px; top: 40px; }

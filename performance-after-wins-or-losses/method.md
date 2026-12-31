@@ -12,10 +12,6 @@ tab: method
 
 Games a player won in a row or lost in a row. A draw doesn't end or add to a streak, and neither does taking a break.
 
-### Right after a streak
-
-The very next game the player played.
-
 ### Win rate
 
 Wins out of games played, with a draw counting as 1/2 a win. The charts about waiting between games and whether a streak continues leave draws out.
@@ -32,7 +28,7 @@ How much a player's move accuracy changes during a losing streak, compared with 
 
 How much a player's move accuracy changes during a winning streak, compared with the same player's other wins at the same rating.
 
-### Rating group
+### Rating
 
 A player's average Lichess rating across their games. The Chess.com ratings are conversions from [ChessGoals](https://chessgoals.com/rating-comparison/).
 
