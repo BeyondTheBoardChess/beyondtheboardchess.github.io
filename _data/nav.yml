@@ -1,4 +1,4 @@
-# The front page's links (each shown as its platform's logo), every study newest first, and The Lichess Data.
+# The front page's links (each shown as its platform's logo), every study newest first, and Sources.
 #
 # A study is named for the question it answers. Its Findings page and Method page each carry
 # `study: <key>` and `tab: findings` or `tab: method` in their front matter. The front page
@@ -36,5 +36,5 @@ studies:
     picture: /images/performance-after-wins-or-losses.jpg
     picture_alt: "Three wins in a row and three losses in a row, each followed by a next game marked with a question mark"
 data:
-  title: The Lichess Data
+  title: Sources
   url: /how-the-data-is-checked.html

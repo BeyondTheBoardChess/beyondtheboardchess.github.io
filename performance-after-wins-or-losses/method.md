@@ -64,7 +64,7 @@ Checking every game would take years, so Stockfish graded about 2.76 million gam
 
 ### The games match Lichess
 
-My count for every month matches the one Lichess published. [The Lichess Data](https://beyondtheboardchess.github.io/how-the-data-is-checked.html) shows them all.
+My count for every month matches the one Lichess published. The [Sources page](https://beyondtheboardchess.github.io/how-the-data-is-checked.html) shows them all.
 
 ### The numbers were counted twice
 

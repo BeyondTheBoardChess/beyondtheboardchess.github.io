@@ -2,7 +2,7 @@
 layout: default
 month_tables: true
 ---
-# The Lichess Data
+# Sources
 
 Every study on this site uses the same games. This page shows whether my copy of them matches what Lichess published.
 
