@@ -4,7 +4,7 @@ month_tables: true
 ---
 # Sources
 
-Every study on this site uses the same games. This page shows whether my copy of them matches what Lichess published.
+Every data question on this site is answered from the same games. This page shows whether my copy of them matches what Lichess published.
 
 ## 1. Did My Copy Match?
 
@@ -27,7 +27,7 @@ Every study on this site uses the same games. This page shows whether my copy of
 
 ## 4. What Doesn't This Page Cover?
 
-- It doesn't check the numbers in each study. Those get checked separately, and each study's Method page says how.
+- It doesn't check the numbers behind each answer. Those get checked separately, and each question's Method page says how.
 - It only covers rated games of standard chess. Casual games and variants aren't included.
 
 ## 5. How Can You Check It Yourself?
