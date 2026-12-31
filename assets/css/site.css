@@ -122,15 +122,14 @@ body {
 /* Since DA-501 the way back is a quiet rounded button in the switch's own outline, so the row
    reads as one set of controls. No line runs under the row (DA-600): the header's line sits just
    above it, and a second one stacked the two. */
-.rd-tabs { display: inline-flex; flex-shrink: 0; align-items: center; gap: 6px; }
-.markdown-body a.rd-tab { border: 1px solid transparent; color: var(--rd-ink-muted); text-decoration: none; transition: color .15s, border-color .15s; }
+.rd-tabs { display: inline-flex; flex-shrink: 0; align-items: center; gap: 26px; }
+.markdown-body a.rd-tab { display: inline-flex; align-items: center; gap: 8px; padding: 8px 0 9px; border-bottom: 2px solid transparent; color: var(--rd-ink-muted); font-family: var(--rd-display); font-weight: 600; font-size: .95rem; text-decoration: none; white-space: nowrap; transition: color .15s, border-color .15s; }
 .markdown-body a.rd-tab:hover { color: #FFFFFF; }
-.markdown-body a.rd-tab-main { padding: 6px 17px; border-color: var(--rd-line); border-radius: 999px; background: var(--rd-surface); color: #FFFFFF; font-family: var(--rd-display); font-weight: 600; font-size: .88rem; }
-.markdown-body a.rd-tab-main:not(.rd-tab-current):hover { border-color: var(--rd-ink-muted); }
-.markdown-body a.rd-tab-main.rd-tab-current { border-color: #FF3DA6; background: #FF3DA6; }
-.markdown-body a.rd-tab-ref { padding: 6px 10px; font-family: var(--rd-font); font-weight: 500; font-size: .86rem; }
-.markdown-body a.rd-tab-ref:hover { text-decoration: underline; text-underline-offset: 6px; }
-.markdown-body a.rd-tab-ref.rd-tab-current { color: #FFFFFF; text-decoration: underline 2px #FF3DA6; text-underline-offset: 7px; }
+.markdown-body a.rd-tab.rd-tab-current { border-bottom-color: #FF3DA6; color: #FFFFFF; }
+.markdown-body a.rd-tab:focus-visible { outline: 2px solid #FF3DA6; outline-offset: 4px; border-radius: 4px; }
+.rd-tab svg { width: 18px; height: 18px; }
+.rd-tab-main svg { color: var(--rd-cyan); }
+.rd-tab-ref svg { color: #FFC24B; }
 
 /* The front page's links: each platform's own logo in its own colour. */
 /* The channel's links, a small row under the site's name on every page. */
@@ -223,12 +222,17 @@ a.rd-pencil svg { width: 20px; height: 20px; }
 .rd-tab-method > .rd-subtext, .rd-data-page > .rd-hero, .rd-pick, .rd-part { max-width: 860px; margin-inline: auto; }
 .rd-part { margin-top: 44px; }
 .rd-part[hidden] { display: none; }
-.rd-picked .rd-part > h2 { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.markdown-body .rd-picked .rd-part > h2 { grid-column: 1 / -1; margin: 0 0 14px; padding: 0; border: 0; color: #FFFFFF; font-size: 1.7rem; text-align: center; }
+.rd-picked .rd-part > h2 .anchorjs-link { position: absolute; }
+.markdown-body .rd-picked .rd-part-steps > h2 { margin-bottom: 30px; }
+.markdown-body .rd-picked .rd-part-checks .rd-item:last-child { padding-bottom: 0; border-bottom: 0; }
 .rd-part-icon { flex: none; width: 1.05em; height: 1.05em; margin-right: .45em; vertical-align: -.15em; color: var(--part); }
-.rd-pick { display: flex; margin-top: 36px; border-bottom: 1px solid var(--rd-line); }
-.rd-pick button { flex: 1; display: inline-flex; align-items: center; justify-content: center; padding: 14px 6px; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--rd-ink-muted); font: 600 1.15rem var(--rd-display); cursor: pointer; transition: color .15s; }
+.rd-pick { display: flex; gap: 4px; margin-top: 36px; }
+.rd-pick button { flex: 1; display: inline-flex; align-items: center; justify-content: center; padding: 15px 6px 14px; margin-bottom: -1px; border: 1px solid transparent; border-bottom: 0; border-radius: 12px 12px 0 0; background: none; color: var(--rd-ink-muted); font: 600 1.15rem var(--rd-display); cursor: pointer; transition: color .15s; }
 .rd-pick button:hover, .rd-pick button[aria-selected="true"] { color: #FFFFFF; }
-.rd-pick button[aria-selected="true"] { border-bottom-color: #FF3DA6; }
+/* The open tab is one piece with the box under it, so a section reads as a part of the page. */
+.rd-pick button[aria-selected="true"] { position: relative; z-index: 1; border-color: var(--rd-line); background: var(--rd-surface); box-shadow: inset 0 3px 0 #FF3DA6; }
+.rd-picked .rd-part { margin-top: 0; padding: 34px 38px 38px; border: 1px solid var(--rd-line); border-radius: 0 0 14px 14px; background: var(--rd-surface); }
 .rd-pick button:focus-visible { outline: 2px solid #FF3DA6; outline-offset: -4px; border-radius: 8px; }
 .markdown-body .rd-item { position: relative; }
 .markdown-body .rd-item + .rd-item { margin-top: 38px; }
@@ -315,25 +319,20 @@ a.rd-pencil svg { width: 20px; height: 20px; }
 /* The Excel mark before a Method page's Download the Numbers heading, sized like the parts' icons (DA-507). */
 
 /* The top of the page. The front page has a home icon and Sources, each with its icon; every other
-   page has one row, a button home in the logo's blue and a study's two tabs. */
+   page has one row: the home icon, the logo and name, small, and a question's two pages. */
 .markdown-body .rd-topnav a.rd-page { display: inline-flex; align-items: center; gap: 8px; }
 .rd-topnav svg { width: 1.15em; height: 1.15em; }
 .markdown-body .rd-topnav a.rd-page-home { padding: 10px; }
 .markdown-body .rd-topnav a.rd-page-home svg { width: 22px; height: 22px; }
 .rd-bar { display: flex; align-items: center; gap: 16px; margin-bottom: 34px; }
-.markdown-body a.rd-back { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px 7px 10px; border: 1px solid rgba(79, 214, 238, .55); border-radius: 999px; background: rgba(79, 214, 238, .07); color: var(--rd-cyan); font-family: var(--rd-display); font-weight: 600; font-size: .95rem; text-decoration: none; transition: background .15s, border-color .15s; }
-.markdown-body a.rd-back:hover { border-color: var(--rd-cyan); background: rgba(79, 214, 238, .16); }
+.markdown-body a.rd-back { display: inline-flex; padding: 9px; border: 1px solid var(--rd-line); border-radius: 999px; background: var(--rd-surface); color: #FFFFFF; transition: border-color .15s; }
+.markdown-body a.rd-back:hover { border-color: var(--rd-ink-muted); }
 .markdown-body a.rd-back:focus-visible { outline: 2px solid #FF3DA6; outline-offset: 2px; }
-.rd-back svg { width: 18px; height: 18px; }
-.rd-bar .rd-tabs, .rd-here { margin-left: auto; }
-.rd-here { padding: 6px 10px; color: #FFFFFF; font-weight: 500; font-size: .9rem; text-decoration: underline 2px #FF3DA6; text-underline-offset: 7px; }
+.rd-back svg { width: 20px; height: 20px; }
+.rd-bar .rd-tabs { margin-left: auto; }
 .markdown-body a.rd-mini { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; }
 .rd-mini img { width: 30px; height: 30px; border-radius: 7px; }
-.rd-mini span, .rd-foot a.rd-name { background: var(--rd-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: var(--rd-display); font-weight: 700; font-size: 1.05rem; text-decoration: none; }
-.rd-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--rd-line); }
-.rd-foot-brand { display: flex; align-items: center; gap: 12px; }
-.rd-foot-brand img { width: 40px; height: 40px; border-radius: 9px; }
-.markdown-body a.rd-foot-link { color: var(--rd-ink-muted); font-size: .95rem; }
+.rd-mini span { background: var(--rd-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: var(--rd-display); font-weight: 700; font-size: 1.05rem; text-decoration: none; }
 
 /* One question on the site: its card takes the row, the picture beside the question. */
 @media (min-width: 701px) {
@@ -359,7 +358,6 @@ a.rd-pencil svg { width: 20px; height: 20px; }
 .markdown-body .rd-source li:last-child { border-bottom: 0; }
 .markdown-body .rd-source ol > li::before { counter-increment: said; content: counter(said); position: absolute; left: 0; top: 20px; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #FF3DA6; border-radius: 50%; color: #FF3DA6; font: 600 1.15rem var(--rd-display); }
 .markdown-body .rd-source ul > li::before { content: ""; position: absolute; left: 8px; top: 29px; width: 22px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFC24B' stroke-width='2.4'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='m5.5 5.5 13 13'/%3E%3C/svg%3E") center / contain no-repeat; }
-.rd-source-6 { max-width: none; }
 /* Its tab opens the table, so the line above it is said plainly, with nothing to open. */
 .markdown-body .rd-picked .rd-source summary { list-style: none; text-align: center; font-size: 1.3rem; pointer-events: none; }
 .rd-picked .rd-source summary::-webkit-details-marker, .rd-picked .rd-open-for { display: none; }
@@ -378,6 +376,13 @@ a.rd-pencil svg { width: 20px; height: 20px; }
   .rd-mini span { display: none; }
   .rd-bar { gap: 12px; margin-bottom: 28px; }
   .markdown-body .rd-welcome p { font-size: 1.06rem; }
+  .rd-tabs { gap: 16px; }
+  .markdown-body a.rd-tab { font-size: .86rem; }
+  .rd-tab svg { display: none; }
+  .rd-pick { gap: 0; }
+  .rd-picked .rd-part { padding: 22px 16px 24px; }
+  .markdown-body .rd-picked .rd-part > h2 { margin-bottom: 8px; font-size: 1.3rem; }
+  .markdown-body .rd-picked .rd-part-steps > h2 { margin-bottom: 20px; }
   .rd-data-page .rd-pick button { padding: 12px 0; font-size: .84rem; }
   .markdown-body .rd-source li { padding: 18px 0 18px 52px; }
   .markdown-body .rd-source ol > li::before { top: 16px; width: 34px; height: 34px; font-size: 1rem; }

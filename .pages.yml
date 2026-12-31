@@ -87,14 +87,14 @@ content:
     path: _data/words.yml
     format: yaml
     fields:
-      - { name: findings_tab, label: "Study page: Findings tab", type: string }
-      - { name: method_tab, label: "Study page: Method tab", type: string }
+      - { name: findings_tab, label: "Question page: the word that opens the charts", type: string }
+      - { name: method_tab, label: "Question page: the words that open the method", type: string }
       - { name: hide_menu, label: "Menu button hint when the menu is open", type: string }
-      - { name: method_title, label: "Method page: its title, for a section with none of its own", type: string }
-      - { name: method_title_definitions, label: "Method page: title while Definitions is open", type: string }
-      - { name: method_title_steps, label: "Method page: title while Steps is open", type: string }
-      - { name: method_title_checks, label: "Method page: title while Checks is open", type: string }
-      - { name: method_title_limits, label: "Method page: title while Limits is open", type: string }
+      - { name: method_title, label: "Method page: its title", type: string }
+      - { name: method_title_definitions, label: "Method page: heading of the Definitions section", type: string }
+      - { name: method_title_steps, label: "Method page: heading of the Steps section", type: string }
+      - { name: method_title_checks, label: "Method page: heading of the Checks section", type: string }
+      - { name: method_title_limits, label: "Method page: heading of the Limits section", type: string }
       - { name: sections_heading, label: "Sources page: small heading over the list of parts to jump to", type: string }
       - { name: widen_studies, label: "Menu: hint on the arrow beside What the Data Says that widens the menu to each study's full question", type: string }
       - { name: narrow_studies, label: "Menu: hint on the same arrow once the menu is wide", type: string }

@@ -27,7 +27,7 @@ Every data question on this site is answered from the same games. This page show
 
 ## 4. What Doesn't This Page Cover?
 
-- It doesn't check the numbers behind each answer. Those get checked separately, and each question's Method page says how.
+- It doesn't check the numbers behind each answer. Those get checked separately, and each question's own page says how.
 - It only covers rated games of standard chess. Casual games and variants aren't included.
 
 ## 5. How Can You Check It Yourself?
