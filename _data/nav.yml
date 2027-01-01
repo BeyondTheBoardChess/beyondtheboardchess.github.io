@@ -16,18 +16,10 @@ links:
     icon: youtube
     colour: "#FF0000"
     url: https://www.youtube.com/@BeyondtheBoardChess
-  - title: Chess.com Blog
-    icon: chessdotcom
-    colour: "#81B64C"
-    url: https://www.chess.com/blog/BeyondTheBoardChess
-  - title: Lichess Blog
-    icon: lichess
-    colour: "#FFFFFF"
-    url: https://lichess.org/@/BeyondTheBoardChess/blog
-  - title: Reddit
-    icon: reddit
-    colour: "#FF4500"
-    url: https://www.reddit.com/user/RainyDaysPlays/
+  - title: Instagram
+    icon: instagram
+    colour: "#FF0069"
+    url: https://www.instagram.com/beyondtheboard_chess/
 studies:
   - key: performance-after-wins-or-losses
     title: "What Happens to a Player's Performance After Consecutive Wins or Losses?"
