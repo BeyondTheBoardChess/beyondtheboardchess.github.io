@@ -2,12 +2,12 @@
   "about": "The figures on The Lichess Data page, written from the last check of the games and rewritten by the next one. The words around them are on the page itself.",
   "passed": true,
   "figures": {
-    "months": "166",
-    "ingested": "166",
-    "through": "October 2026",
-    "games": "8,315,708,510",
-    "verified": "2,566,028",
-    "larger": "160",
+    "months": "167",
+    "ingested": "167",
+    "through": "November 2026",
+    "games": "8,410,854,903",
+    "verified": "2,576,028",
+    "larger": "161",
     "smaller": "6",
     "sample": "10,000",
     "wrong": "0"
@@ -1846,6 +1846,17 @@
       "fingerprint": "043906ebfade1bfeb7c00087590fac505370936c028525e4722e2dbd4986ae86",
       "head": "043906ebfade1bfeb7c00087590fac505370936c028525e4722e2dbd49",
       "tail": "86ae86"
+    },
+    {
+      "month": "2026-11",
+      "passed": true,
+      "published": "95,146,393",
+      "stored": "95,146,393",
+      "checked": "10,000 at random",
+      "wrong": "0",
+      "fingerprint": "6e38c29d29932374257debcf3cf8aab1c19d4aa4f5cccb798a370b9771530774",
+      "head": "6e38c29d29932374257debcf3cf8aab1c19d4aa4f5cccb798a370b9771",
+      "tail": "530774"
     }
   ]
 }
